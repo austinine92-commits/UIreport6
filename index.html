@@ -1,956 +1,2008 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 輔助設計工作效率評估報告 · 2026</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mMission UI Layout</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
-    --red: #c8102e;
-    --red-hover: #a50d25;
-    --red-subtle: rgba(200,16,46,0.07);
-    --red-border: rgba(200,16,46,0.2);
-    --bg: #ffffff;
-    --surface: #f5f5f7;
-    --surface-2: #ebebeb;
-    --border: #d1d1d6;
-    --border-light: rgba(0,0,0,0.06);
-    --text: #1d1d1f;
-    --text-secondary: #6e6e73;
-    --text-tertiary: #aeaeb2;
-    --success: #34c759;
-    --radius-sm: 8px;
-    --radius-md: 14px;
-    --radius-lg: 20px;
-    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
-    --shadow-md: 0 4px 20px rgba(0,0,0,0.09);
-    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
-    font-size: 15px;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  /* ── NAV ── */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-    height: 52px;
-    background: rgba(255,255,255,0.88);
-    backdrop-filter: blur(20px) saturate(180%);
-    border-bottom: 1px solid var(--border-light);
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 48px;
-  }
-  .nav-brand {
-    display: flex; align-items: center; gap: 10px;
-    font-size: 13px; font-weight: 600; color: var(--red); letter-spacing: 0.04em;
-  }
-  .nav-brand-dot { width: 7px; height: 7px; background: var(--red); border-radius: 50%; }
-  .nav-links { display: flex; gap: 28px; }
-  .nav-links a {
-    font-size: 13px; color: var(--text-secondary); text-decoration: none;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--red); }
-
-  /* ── LAYOUT ── */
-  .container { max-width: 960px; margin: 0 auto; padding: 0 48px; }
-  section { padding: 80px 0; }
-  section + section { border-top: 1px solid var(--border-light); }
-
-  /* ── REVEAL ANIMATION ── */
-  .reveal {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.65s ease, transform 0.65s ease;
-  }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-delay-1 { transition-delay: 0.1s; }
-  .reveal-delay-2 { transition-delay: 0.2s; }
-  .reveal-delay-3 { transition-delay: 0.3s; }
-  .reveal-delay-4 { transition-delay: 0.4s; }
-
-  /* ── HERO ── */
-  .hero {
-    padding: 140px 0 80px;
-    background: linear-gradient(180deg, #fff 0%, var(--surface) 100%);
-    border-bottom: 1px solid var(--border-light);
-  }
-  .hero-eyebrow {
-    font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
-    color: var(--red); margin-bottom: 16px;
-  }
-  .hero-title {
-    font-family: 'Noto Serif TC', serif;
-    font-size: clamp(32px, 5vw, 52px); font-weight: 700; line-height: 1.1;
-    letter-spacing: -0.02em; color: var(--text); margin-bottom: 16px;
-  }
-  .hero-title em { font-style: normal; color: var(--red); }
-  .hero-subtitle {
-    font-size: 17px; color: var(--text-secondary); line-height: 1.6;
-    max-width: 560px; margin-bottom: 40px;
-  }
-  .hero-meta {
-    display: flex; gap: 32px; flex-wrap: wrap;
-  }
-  .hero-meta-item { font-size: 13px; color: var(--text-tertiary); }
-  .hero-meta-item strong { color: var(--text-secondary); font-weight: 500; }
-
-  /* ── SECTION HEADING ── */
-  .section-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
-    color: var(--red); margin-bottom: 10px;
-  }
-  .section-title {
-    font-family: 'Noto Serif TC', serif;
-    font-size: clamp(24px, 3vw, 34px); font-weight: 700; line-height: 1.2;
-    letter-spacing: -0.01em; color: var(--text); margin-bottom: 14px;
-  }
-  .section-body {
-    font-size: 16px; color: var(--text-secondary); line-height: 1.7; max-width: 640px;
-  }
-
-  /* ── STAT CARDS ── */
-  .stat-grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px;
-  }
-  .stat-card {
-    background: var(--bg);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 28px 24px;
-    box-shadow: var(--shadow-sm);
-    transition: box-shadow 0.25s, transform 0.25s;
-  }
-  .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
-  .stat-num {
-    font-family: 'Noto Serif TC', serif;
-    font-size: 44px; font-weight: 700; line-height: 1;
-    color: var(--red); margin-bottom: 6px;
-    letter-spacing: -0.03em;
-  }
-  .stat-unit { font-size: 18px; font-weight: 400; color: var(--red); }
-  .stat-label { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
-
-  /* ── FLOW STEPS ── */
-  .flow-steps {
-    display: flex; gap: 0; margin: 40px 0; flex-wrap: nowrap;
-    align-items: stretch;
-  }
-  .flow-step {
-    flex: 1; min-width: 0;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
-    padding: 16px 10px;
-    position: relative;
-    text-align: center;
-    margin-right: 24px;
-  }
-  .flow-step:last-child { margin-right: 0; }
-  .flow-step::after {
-    content: '→';
-    position: absolute; right: -16px; top: 50%;
-    transform: translateY(-50%);
-    color: var(--text-tertiary); font-size: 13px;
-    z-index: 1; pointer-events: none;
-  }
-  .flow-step:last-child::after { display: none; }
-  .flow-step.error-step {
-    background: rgba(255,59,48,0.06);
-    border-color: rgba(255,59,48,0.25);
-  }
-  .flow-num {
-    width: 26px; height: 26px; border-radius: 50%;
-    background: var(--surface-2); color: var(--text-secondary);
-    font-size: 12px; font-weight: 600;
-    display: flex; align-items: center; justify-content: center;
-    margin: 0 auto 10px;
-  }
-  .flow-step.error-step .flow-num {
-    background: rgba(255,59,48,0.15); color: #ff3b30;
-  }
-  .flow-text { font-size: 11.5px; color: var(--text); line-height: 1.5; }
-
-  /* ── PAIN POINTS ── */
-  .pain-list { list-style: none; margin: 24px 0; display: flex; flex-direction: column; gap: 10px; }
-  .pain-list li {
-    display: flex; gap: 12px; align-items: flex-start;
-    background: rgba(255,59,48,0.05);
-    border: 1px solid rgba(255,59,48,0.15);
-    border-radius: var(--radius-sm);
-    padding: 14px 16px;
-    font-size: 14px; color: var(--text); line-height: 1.6;
-  }
-  .pain-list li::before { content: '✕'; color: #ff3b30; font-size: 12px; flex-shrink: 0; margin-top: 2px; }
-
-  /* ── TABLES ── */
-  .data-table {
-    width: 100%; border-collapse: collapse; margin: 32px 0;
-    font-size: 14px;
-  }
-  .data-table th {
-    text-align: left; padding: 10px 16px;
-    background: var(--surface); color: var(--text-secondary);
-    font-size: 12px; font-weight: 600; letter-spacing: 0.04em;
-    border-bottom: 2px solid var(--border);
-  }
-  .data-table td {
-    padding: 13px 16px; border-bottom: 1px solid var(--border-light);
-    color: var(--text); vertical-align: middle;
-  }
-  .data-table tr:last-child td {
-    background: var(--surface); font-weight: 600;
-    border-bottom: none;
-  }
-  .data-table td.highlight { color: var(--red); font-weight: 700; }
-  .data-table td.after { color: var(--success); font-weight: 600; }
-
-  /* ── IMPROVEMENT BADGE ── */
-  .improve-badge {
-    display: inline-block;
-    background: var(--red-subtle);
-    color: var(--red);
-    border: 1px solid var(--red-border);
-    border-radius: 20px;
-    padding: 3px 12px;
-    font-size: 12px; font-weight: 700;
-    letter-spacing: 0.02em;
-  }
-
-  /* ── COMPARISON SPLIT ── */
-  .compare-split {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0;
-  }
-  .compare-panel {
-    border-radius: var(--radius-lg);
-    padding: 28px;
-  }
-  .compare-panel.before {
-    background: #fafafa;
-    border: 1px solid var(--border);
-  }
-  .compare-panel.after {
-    background: rgba(52,199,89,0.04);
-    border: 1px solid rgba(52,199,89,0.3);
-  }
-  .compare-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
-    margin-bottom: 16px;
-  }
-  .compare-panel.before .compare-label { color: var(--text-tertiary); }
-  .compare-panel.after .compare-label { color: var(--success); }
-  .compare-metric { margin-bottom: 14px; }
-  .compare-metric-val {
-    font-size: 32px; font-weight: 700; line-height: 1; letter-spacing: -0.02em;
-  }
-  .compare-panel.before .compare-metric-val { color: var(--text-secondary); }
-  .compare-panel.after .compare-metric-val { color: #1d8c3a; }
-  .compare-metric-desc { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
-
-  /* ── ACHIEVEMENT LIST ── */
-  .achieve-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 24px 0; }
-  .achieve-list li {
-    display: flex; gap: 12px; align-items: flex-start;
-    font-size: 14px; color: var(--text); line-height: 1.6;
-  }
-  .achieve-list li::before { content: '◆'; color: var(--red); font-size: 10px; flex-shrink: 0; margin-top: 4px; }
-
-  /* ── BENEFIT LIST ── */
-  .benefit-grid {
-    display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 32px 0;
-  }
-  .benefit-item {
-    display: flex; gap: 14px; align-items: flex-start;
-    background: var(--surface);
-    border-radius: var(--radius-md);
-    padding: 18px;
-  }
-  .benefit-icon { font-size: 18px; flex-shrink: 0; }
-  .benefit-text { font-size: 14px; color: var(--text); line-height: 1.6; }
-  .benefit-text strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 3px; font-size: 13px; }
-
-  /* ── SUMMARY ROW ── */
-  .summary-row {
-    background: linear-gradient(135deg, #1d1d1f 0%, #2d2d2f 100%);
-    border-radius: var(--radius-lg);
-    padding: 40px 48px;
-    display: flex; gap: 48px; align-items: center;
-    margin: 40px 0;
-  }
-  .summary-big-num {
-    font-family: 'Noto Serif TC', serif;
-    font-size: 72px; font-weight: 700; line-height: 1;
-    color: var(--red); letter-spacing: -0.04em; flex-shrink: 0;
-  }
-  .summary-big-num span { font-size: 28px; }
-  .summary-desc { flex: 1; }
-  .summary-desc h3 {
-    font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px;
-    line-height: 1.3;
-  }
-  .summary-desc p { font-size: 15px; color: rgba(255,255,255,0.55); line-height: 1.7; }
-
-  /* ── FINAL CONCLUSION ── */
-  .conclusion-card {
-    background: var(--red-subtle);
-    border: 1px solid var(--red-border);
-    border-radius: var(--radius-lg);
-    padding: 36px 40px;
-    margin: 40px 0;
-  }
-  .conclusion-card h3 {
-    font-family: 'Noto Serif TC', serif;
-    font-size: 22px; font-weight: 700; color: var(--red);
-    margin-bottom: 12px;
-  }
-  .conclusion-card p {
-    font-size: 15px; color: var(--text); line-height: 1.8;
-  }
-
-  /* ── FOOTER ── */
-  footer {
-    padding: 40px 48px;
-    border-top: 1px solid var(--border-light);
-    display: flex; justify-content: space-between; align-items: center;
-    background: var(--surface);
-  }
-  .footer-left { font-size: 13px; color: var(--text-tertiary); line-height: 1.7; }
-  .footer-badge {
-    background: var(--red-subtle);
-    border: 1px solid var(--red-border);
-    border-radius: 20px;
-    padding: 6px 16px;
-    font-size: 12px; font-weight: 600; color: var(--red);
-    letter-spacing: 0.03em;
-  }
-
-  /* ── DIVIDER ── */
-  .section-divider {
-    display: flex; align-items: center; gap: 16px; margin: 48px 0 0;
-  }
-  .section-divider-line { flex: 1; height: 1px; background: var(--border); }
-  .section-divider-num {
-    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--text-tertiary);
-  }
-
-  /* ── HIGHLIGHT NUMBER ── */
-  .big-pct {
-    font-family: 'Noto Serif TC', serif;
-    font-size: 48px; font-weight: 700; color: var(--red);
-    letter-spacing: -0.03em; line-height: 1;
-    display: block; margin: 8px 0;
-  }
-
-  /* count-up animation trigger */
-  .count-up { transition: color 0.3s; }
-
-  @media (max-width: 768px) {
-    nav { padding: 0 20px; }
-    .nav-links { display: none; }
-    .container { padding: 0 20px; }
-    .stat-grid { grid-template-columns: repeat(2, 1fr); }
-    .compare-split { grid-template-columns: 1fr; }
-    .benefit-grid { grid-template-columns: 1fr; }
-    .summary-row { flex-direction: column; padding: 32px; }
-    .flow-steps { flex-direction: column; }
-    .flow-step { margin-right: 0; margin-bottom: 12px; }
-    .flow-step::after { content: '↓'; right: 50%; top: auto; bottom: -20px; transform: translateX(50%); }
-    footer { flex-direction: column; gap: 16px; text-align: center; }
-  }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-content { animation: fadeUp 0.8s ease both; }
-  .hero-content .hero-eyebrow { animation-delay: 0.1s; }
-  .hero-content .hero-title   { animation-delay: 0.2s; }
-  .hero-content .hero-subtitle{ animation-delay: 0.3s; }
-  .hero-content .hero-meta    { animation-delay: 0.4s; }
-
-  /* ── PRINT / PDF ── */
-  @media print {
-    @page { margin: 18mm 16mm; size: A4; }
-    nav, button { display: none !important; }
-    body { font-size: 13px; }
-    .hero { padding: 40px 0 32px; background: #fff; }
-    .hero-title { font-size: 32px; }
-    section { padding: 40px 0; page-break-inside: avoid; }
-    .reveal { opacity: 1 !important; transform: none !important; }
-    .stat-grid { grid-template-columns: repeat(4,1fr); }
-    .compare-split { grid-template-columns: 1fr 1fr; }
-    .benefit-grid { grid-template-columns: 1fr 1fr; }
-    .summary-row { background: #1d1d1f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .summary-big-num { font-size: 52px; }
-    footer { background: var(--surface); }
-    .stat-card, .compare-panel, .benefit-item, .conclusion-card, .summary-row {
-      -webkit-print-color-adjust: exact; print-color-adjust: exact;
-      page-break-inside: avoid;
+    :root {
+      --bg:       #0B0E14;
+      --surface:  #12171E;
+      --border:   #1C2333;
+      --accent:   #4B7EF5;
+      --text:     #DCE4F0;
+      --muted:    #5C6B88;
+      --l-bg:     #162038;
+      --l-color:  #5A8EF5;
+      --p-bg:     #0F2820;
+      --p-color:  #34C678;
     }
-    .improve-badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    .flow-steps { flex-wrap: nowrap; }
-    .flow-step { min-width: 0; }
-    a { color: inherit; text-decoration: none; }
-  }
-</style>
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(11, 14, 20, 0.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+    }
+
+    .header-row {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(75, 126, 245, 0.4);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-sep {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--border);
+      flex-shrink: 0;
+    }
+
+    /* ── Main ── */
+    .main-content {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 40px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* ── Product tabs ── */
+    .product-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      gap: 0;
+      margin-bottom: -4px;
+    }
+
+    .product-tab {
+      padding: 8px 18px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      letter-spacing: 0.01em;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .product-tab.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    .product-tab:hover:not(.active) { color: var(--text); }
+
+    /* ── View toggle ── */
+    .view-toggle {
+      display: flex;
+      gap: 2px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      width: fit-content;
+    }
+
+    .toggle-btn {
+      padding: 6px 18px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+      letter-spacing: 0.01em;
+    }
+
+    .toggle-btn.active { background: var(--accent); color: #fff; }
+    .toggle-btn:hover:not(.active) { background: rgba(255,255,255,0.05); color: var(--text); }
+
+    /* ── Layout container ── */
+    #layout-container {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      transition: opacity 0.12s ease;
+    }
+
+    #layout-container.fading { opacity: 0; }
+
+    /* ── Group header ── */
+    .group-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: -8px;
+    }
+
+    .group-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .group-count { font-size: 10px; color: var(--muted); opacity: 0.4; }
+    .group-rule  { flex: 1; height: 1px; background: var(--border); }
+
+    /* ── mMission page section card ── */
+    .page-section {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 10px;
+      color: var(--muted);
+      opacity: 0.55;
+      min-width: 18px;
+    }
+
+    .section-title { font-size: 14px; font-weight: 600; letter-spacing: -0.01em; }
+
+    .section-slug {
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .orientations { display: flex; align-items: center; gap: 20px; padding: 20px; }
+    .orient-item  { display: flex; flex-direction: column; gap: 8px; }
+    .orient-meta  { display: flex; align-items: center; gap: 7px; }
+
+    .badge { font-size: 9px; font-weight: 800; letter-spacing: 0.08em; padding: 2px 6px; border-radius: 3px; }
+    .badge-l { background: var(--l-bg); color: var(--l-color); }
+    .badge-p { background: var(--p-bg); color: var(--p-color); }
+
+    .orient-label { font-size: 11px; color: var(--muted); }
+    .orient-dim   { font-family: "SF Mono", ui-monospace, monospace; font-size: 10px; color: var(--muted); opacity: 0.45; }
+
+    .orient-img {
+      display: block;
+      max-width: 400px; max-height: 400px;
+      width: auto; height: auto;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* ── SPARK NEO gallery ── */
+    .neo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 4px 0 8px;
+    }
+
+    .neo-item {
+      width: 150px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .neo-item img {
+      width: 150px;
+      height: auto; /* 150 × (800/480) ≈ 250px */
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+
+    .neo-item:hover img { border-color: rgba(75, 126, 245, 0.5); }
+
+    .neo-title {
+      font-size: 11px;
+      color: var(--text);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .neo-slug {
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 9px;
+      color: var(--muted);
+      opacity: 0.6;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ── KUAN/BEAM landscape gallery ── */
+    .kb-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 4px 0 8px;
+    }
+
+    .kb-item {
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kb-item img {
+      width: 260px;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      transition: border-color 0.15s;
+    }
+
+    .kb-item:hover img { border-color: rgba(75, 126, 245, 0.5); }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(0, 0, 0, 0.88);
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+      animation: lb-in 0.15s ease;
+    }
+
+    .lightbox.open { display: flex; }
+
+    @keyframes lb-in {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 92vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 60px rgba(0, 0, 0, 0.7);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      font-size: 22px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .orient-img, .neo-item img, .kb-item img { cursor: zoom-in; }
+
+    /* ── Tree view ── */
+    .tree-group { margin-bottom: 10px; }
+
+    .tree-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 0 10px;
+      user-select: none;
+    }
+
+    .tree-caret {
+      font-size: 9px;
+      color: var(--muted);
+      width: 10px;
+      transition: transform 0.18s;
+    }
+
+    .tree-header.collapsed .tree-caret { transform: rotate(-90deg); }
+
+    .tree-header.collapsed + .tree-group-body { display: none; }
+
+    .tree-group-body {
+      padding-left: 18px;
+      border-left: 2px solid var(--border);
+      margin-left: 4px;
+    }
+
+    .tree-body { /* droppable sub-list, no extra indent */ }
+
+    /* ── Horizontal branches row (tree diagram layout) ────────── */
+    .tree-branches-row {
+      display: flex;
+      align-items: flex-start;
+      overflow-x: auto;
+      padding: 4px 8px 16px;
+      gap: 0;
+      /* stem from role header down to the connecting bar */
+      position: relative;
+    }
+    .tree-branches-row::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 1px; height: 18px;
+      background: var(--border);
+      pointer-events: none;
+    }
+
+    /* Each branch = one column */
+    .tree-branches-row > .tree-branch {
+      flex: 1;
+      min-width: 175px;
+      max-width: 300px;
+      position: relative;
+      padding-top: 28px;
+      margin: 0;
+    }
+
+    /* Horizontal connecting bar */
+    .tree-branches-row > .tree-branch::after {
+      content: '';
+      position: absolute;
+      top: 18px; left: 0; right: 0;
+      height: 1px;
+      background: var(--border);
+    }
+    .tree-branches-row > .tree-branch:first-child::after { left: 50%; }
+    .tree-branches-row > .tree-branch:last-child::after  { right: 50%; }
+    .tree-branches-row > .tree-branch:only-child::after  { display: none; }
+
+    /* Vertical stem from bar to branch header */
+    .tree-branches-row > .tree-branch::before {
+      content: '';
+      position: absolute;
+      top: 18px; left: 50%;
+      transform: translateX(-50%);
+      width: 1px; height: 10px;
+      background: var(--border);
+    }
+    .tree-branches-row > .tree-branch:only-child::before { display: none; }
+
+    /* Branch header node style in horizontal mode */
+    .tree-branches-row .tree-branch-header {
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 0 4px;
+      background: rgba(255,255,255,0.03);
+    }
+    /* Override "其他" dashed border inside row */
+    .tree-branches-row .tree-branch-other {
+      border-top: none;
+      margin-top: 0;
+      border-radius: 8px;
+    }
+
+    /* Branch collapsible headers */
+    .tree-branch { margin: 2px 0; }
+    .tree-branch-header {
+      display: flex; align-items: center; gap: 6px;
+      padding: 5px 8px; cursor: pointer; border-radius: 6px;
+      user-select: none; transition: background 0.12s;
+    }
+    .tree-branch-header:hover { background: rgba(255,255,255,0.04); }
+    .tree-branch-caret {
+      font-size: 9px; color: var(--muted); opacity: 0.6;
+      transition: transform 0.15s; flex-shrink: 0;
+    }
+    .tree-branch-header.collapsed .tree-branch-caret { transform: rotate(-90deg); }
+    .tree-branch-header.collapsed + .tree-branch-body { display: none; }
+    .tree-branch-label {
+      font-size: 10px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--muted); opacity: 0.8; flex: 1;
+    }
+    .tree-branch-count {
+      font-size: 10px; color: var(--muted); opacity: 0.5;
+      background: rgba(255,255,255,0.06); border-radius: 10px;
+      padding: 1px 6px; min-width: 18px; text-align: center;
+    }
+    .tree-branch-other .tree-branch-label,
+    .tree-branch-other .tree-branch-count { opacity: 0.4; }
+    .tree-branch-other { border-top: 1px dashed var(--border); margin-top: 4px; border-radius: 0 0 6px 6px; }
+
+    /* Pre-flow section (above branches) */
+    .tree-body-pre { margin-bottom: 2px; }
+    .tree-flows-divider {
+      display: flex; align-items: center; gap: 8px;
+      margin: 10px 8px 6px;
+    }
+    .tree-flows-divider::before,
+    .tree-flows-divider::after {
+      content: ''; flex: 1; height: 1px; background: var(--border);
+    }
+    .tree-flows-divider span {
+      font-size: 9px; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted); opacity: 0.5;
+      white-space: nowrap;
+    }
+
+    .tree-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 7px 8px;
+      border-radius: 6px;
+      cursor: zoom-in;
+      transition: background 0.12s;
+      position: relative;
+    }
+
+    .tree-item:hover { background: var(--surface); }
+
+    .drag-handle {
+      color: var(--muted);
+      opacity: 0.35;
+      cursor: grab;
+      font-size: 13px;
+      flex-shrink: 0;
+      line-height: 1;
+      padding: 2px 2px;
+      border-radius: 3px;
+      transition: opacity 0.15s;
+    }
+
+    .tree-item:hover .drag-handle { opacity: 0.7; }
+    .drag-handle:active { cursor: grabbing; }
+
+    .tree-item.dragging {
+      opacity: 0.35;
+      background: var(--surface);
+    }
+
+    .tree-item.drag-over::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 0; right: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .tree-body.drag-over-body {
+      outline: 2px dashed var(--accent);
+      outline-offset: -2px;
+      border-radius: 6px;
+      min-height: 40px;
+    }
+
+    .tree-thumbs { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+
+    .tree-thumb {
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      display: block;
+      transition: border-color 0.15s;
+    }
+
+    .tree-item:hover .tree-thumb { border-color: rgba(75,126,245,0.45); }
+
+    .tree-thumb-p { width: 32px; height: auto; }
+    .tree-thumb-l { width: 60px; height: auto; }
+
+    .tree-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+
+    .tree-item-title {
+      font-size: 12px;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tree-item-slug {
+      font-family: "SF Mono", ui-monospace, monospace;
+      font-size: 9px;
+      color: var(--muted);
+      opacity: 0.6;
+    }
+
+    .tree-item-remove {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px; height: 20px;
+      display: flex; align-items: center; justify-content: center;
+      background: none;
+      border: none;
+      border-radius: 4px;
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.15s, background 0.15s, color 0.15s;
+      padding: 0;
+      font-family: inherit;
+      flex-shrink: 0;
+    }
+    .tree-item:hover .tree-item-remove { opacity: 0.6; }
+    .tree-item-remove:hover { opacity: 1 !important; background: rgba(220,60,60,0.2); color: #f55; }
+
+    .tree-item-ref { border-left: 2px solid rgba(75,126,245,0.4); padding-left: 6px; }
+
+    .tree-ref-badge {
+      font-size: 9px;
+      color: var(--accent);
+      opacity: 0.7;
+      flex-shrink: 0;
+      margin-left: auto;
+      padding-right: 26px;
+    }
+
+    .tree-add-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      margin: 4px 0 6px;
+      background: none;
+      border: 1px dashed rgba(92,107,136,0.4);
+      border-radius: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+      transition: border-color 0.15s, color 0.15s;
+      text-align: left;
+    }
+    .tree-add-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .tree-picker {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 0 0 8px;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+    }
+    .tree-picker-search {
+      width: 100%; padding: 8px 12px;
+      background: none; border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text); font-size: 12px;
+      font-family: inherit; outline: none;
+    }
+    .tree-picker-search::placeholder { color: var(--muted); }
+    .tree-picker-list { max-height: 220px; overflow-y: auto; }
+    .tree-picker-empty { padding: 12px; font-size: 11px; color: var(--muted); text-align: center; }
+    .tree-picker-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 6px 12px; cursor: pointer;
+      transition: background 0.12s;
+    }
+    .tree-picker-item:hover { background: rgba(75,126,245,0.1); }
+    .tree-picker-thumb { width: 28px; height: auto; border-radius: 3px; border: 1px solid var(--border); flex-shrink: 0; }
+    .tree-picker-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .tree-picker-title { font-size: 11px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tree-picker-slug  { font-family: "SF Mono", monospace; font-size: 9px; color: var(--muted); opacity: 0.6; }
+
+    /* ── Add placeholder ── */
+    .add-placeholder {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 12px;
+      opacity: 0.4;
+    }
+  </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-brand">
-    <div class="nav-brand-dot"></div>
-    效率評估報告 2026
+  <header class="site-header">
+    <div class="header-row">
+      <div class="brand">
+        <span class="brand-name">mMission</span>
+        <span class="brand-tag">UI Layout</span>
+      </div>
+      <div class="header-stats">
+        <span id="page-count"></span>
+        <span class="stat-sep"></span>
+        <span id="orient-label">Landscape · Portrait</span>
+        <span class="stat-sep"></span>
+        <span>2026.07</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <div class="product-tabs">
+      <button class="product-tab active" data-product="mmission">mMission</button>
+      <button class="product-tab" data-product="spark-neo">SPARK NEO</button>
+      <button class="product-tab" data-product="cashpoint-pay">CASHPoint PAY 2.0</button>
+      <button class="product-tab" data-product="kuan-beam">KUAN/BEAM</button>
+      <button class="product-tab" data-product="cashier">CASHIER</button>
+      <button class="product-tab" data-product="cashier-payment">CASHIER Payment</button>
+    </div>
+
+    <div class="view-toggle">
+      <button class="toggle-btn active" data-view="role">權限分類</button>
+      <button class="toggle-btn" data-view="type">頁面類型</button>
+      <button class="toggle-btn" data-view="tree">樹狀圖</button>
+    </div>
+
+    <div class="neo-toggle" style="display:none">
+      <button class="toggle-btn active" data-neoview="flow">功能流程</button>
+      <button class="toggle-btn" data-neoview="role">權限分類</button>
+      <button class="toggle-btn" data-neoview="tree">樹狀圖</button>
+    </div>
+
+    <div class="cashpoint-toggle" style="display:none">
+      <button class="toggle-btn active" data-cpview="flow">功能流程</button>
+      <button class="toggle-btn" data-cpview="role">權限分類</button>
+      <button class="toggle-btn" data-cpview="tree">樹狀圖</button>
+    </div>
+
+    <div class="kuanbeam-toggle" style="display:none">
+      <button class="toggle-btn active" data-kbview="flow">功能流程</button>
+      <button class="toggle-btn" data-kbview="role">權限分類</button>
+      <button class="toggle-btn" data-kbview="tree">樹狀圖</button>
+    </div>
+
+    <div class="cashier-toggle" style="display:none">
+      <button class="toggle-btn active" data-cashierview="flow">功能流程</button>
+      <button class="toggle-btn" data-cashierview="role">權限分類</button>
+      <button class="toggle-btn" data-cashierview="tree">樹狀圖</button>
+    </div>
+
+    <div class="cashierpay-toggle" style="display:none">
+      <button class="toggle-btn active" data-cashierpayview="flow">功能流程</button>
+      <button class="toggle-btn" data-cashierpayview="role">權限分類</button>
+      <button class="toggle-btn" data-cashierpayview="tree">樹狀圖</button>
+    </div>
+
+    <div id="layout-container"></div>
+
+    <div class="add-placeholder">+ 繼續新增頁面</div>
+
+  </main>
+
+  <div class="lightbox" id="lightbox">
+    <span class="lightbox-close">✕</span>
+    <img id="lightbox-img" src="" alt="">
   </div>
-  <div class="nav-links">
-    <a href="#summary">執行摘要</a>
-    <a href="#html-naming">HTML 命名</a>
-    <a href="#interaction">互動特效</a>
-    <a href="#benefits">效益分析</a>
-  </div>
-</nav>
 
-<!-- HERO -->
-<div class="hero">
-  <div class="container">
-    <div class="hero-content">
-      <div class="hero-eyebrow">Marketing Dept · UI Design · Internal Report</div>
-      <h1 class="hero-title">AI 輔助設計<br><em>工作效率評估報告</em></h1>
-      <p class="hero-subtitle">
-        評估導入 Claude Code AI 前後，UI 設計工作流程的實際效率提升幅度，以量化數據呈現具體改善成果。
-      </p>
-      <div class="hero-meta">
-        <div class="hero-meta-item"><strong>評估部門</strong>　市場行銷部 / UI設計</div>
-        <div class="hero-meta-item"><strong>評估日期</strong>　2026 年 4 月～6 月</div>
-        <div class="hero-meta-item"><strong>評估工具</strong>　Claude Code AI</div>
-        <div class="hero-meta-item"><strong>評估範圍</strong>　HTML 命名自動化 · 互動特效實作</div>
-      </div>
-    </div>
-  </div>
-</div>
+  <script>
+    // ════════════════════════════════════════════════════════════
+    // mMission 頁面資料
+    // flow: 'auth' | 'transaction' | 'system'
+    // type: 'full-page' | 'overlay' | 'keyboard' | 'instruction'
+    // role: 'depositor' | 'cit' | 'system'
+    // ════════════════════════════════════════════════════════════
+    const pages = [
+      { id: 'log_in',           title: 'Log In',           flow: 'auth',        type: 'keyboard',    role: 'depositor' },
+      { id: 'cit_enter_otp',    title: 'CIT Enter OTP',    flow: 'auth',        type: 'keyboard',    role: 'cit'       },
+      { id: 'deposit_cash',       title: 'Deposit Cash',       flow: 'transaction', type: 'instruction', role: 'depositor', branch: 'deposit_cash'        },
+      { id: 'deposit_banknotes',  title: 'Deposit Banknotes',  flow: 'transaction', type: 'list',        role: 'depositor', branch: 'deposit_cash'        },
+      { id: 'deposit_coin',       title: 'Deposit Coin',       flow: 'transaction', type: 'list',        role: 'depositor', branch: 'deposit_cash'        },
+      { id: 'withdraw_by_amount',  title: 'Withdraw by Amount',  flow: 'withdraw',    type: 'keyboard',    role: 'depositor' },
+      { id: 'withdraw_by_deno',    title: 'Withdraw by Deno',    flow: 'withdraw',    type: 'list',        role: 'depositor' },
+      { id: 'enter_amount',     title: 'Enter Amount',     flow: 'transaction', type: 'keyboard',    role: 'depositor', branch: 'deposit_cash'        },
+      { id: 'validating',         title: 'Validating',         flow: 'transaction', type: 'instruction', role: 'depositor', branch: 'deposit_cash' },
+      { id: 'validating_summary', title: 'Validating Summary', flow: 'transaction', type: 'instruction', role: 'depositor', branch: 'deposit_cash' },
+      { id: 'completed',          title: 'Completed',          flow: 'transaction', type: 'instruction', role: 'depositor', branch: 'deposit_cash' },
+      { id: 'scan_the_barcode', title: 'Scan the Barcode', flow: 'transaction', type: 'keyboard',    role: 'depositor', branch: 'manual_deposit'      },
+      { id: 'scan',             title: 'Scan',             flow: 'transaction', type: 'instruction', role: 'depositor', branch: 'manual_deposit'      },
+      { id: 'receipt_printing', title: 'Receipt Printing', flow: 'transaction', type: 'instruction', role: 'depositor', branch: 'deposit_cash'        },
+      { id: 'cancel_deposit',   title: 'Cancel Deposit',   flow: 'transaction', type: 'overlay',     role: 'depositor', branch: 'deposit_cash'        },
+      { id: 'menu_depositor',    title: 'Menu Depositor',   flow: 'system',      type: 'full-page',   role: 'depositor' },
+      { id: 'menu_cit',         title: 'Menu CIT',         flow: 'system',      type: 'full-page',   role: 'cit'       },
+      { id: 'cit_scan_barcode_confirm', title: 'CIT Scan Barcode Confirm', flow: 'system', type: 'instruction', role: 'cit' },
+      { id: 'screensaver',      title: 'Screensaver',      flow: 'system',      type: 'full-page',   role: 'system'    },
+      { id: 'dialog_loading',   title: 'Dialog Loading',   flow: 'system',      type: 'overlay',     role: 'system'    },
+    ];
 
-<!-- SECTION 1 : SUMMARY -->
-<section id="summary">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label">01 · Executive Summary</div>
-      <h2 class="section-title">執行摘要</h2>
-      <p class="section-body">
-        本報告聚焦於 UI 設計流程中技術密集度最高的兩個環節：<strong>HTML 元件命名自動化</strong>與<strong>互動特效實作</strong>。
-        導入 Claude Code AI 後，這兩項工作的耗時均下降逾八成，並在命名一致性與特效品質上達到顯著提升。
-      </p>
-    </div>
+    const classifications = {
+      type: {
+        groups: [
+          { key: 'full-page',   label: 'Full Page'       },
+          { key: 'list',        label: 'List'             },
+          { key: 'instruction', label: 'Instruction'      },
+          { key: 'overlay',     label: 'Overlay / Dialog' },
+          { key: 'keyboard',    label: 'With Keyboard'    },
+        ],
+        getGroup: p => p.type,
+      },
+      role: {
+        groups: [
+          { key: 'depositor', label: 'Depositor' },
+          { key: 'cit',       label: 'CIT'       },
+          { key: 'system',    label: 'System'    },
+        ],
+        getGroup: p => p.role,
+      },
+    };
 
-    <div class="stat-grid">
-      <div class="stat-card reveal reveal-delay-1">
-        <div class="stat-num"><span class="count-up" data-target="102">0</span></div>
-        <div class="stat-label">已產出<br>HTML 文件</div>
-      </div>
-      <div class="stat-card reveal reveal-delay-2">
-        <div class="stat-num"><span class="count-up" data-target="4287">0</span></div>
-        <div class="stat-label">CSS 命名<br>套用次數</div>
-      </div>
-      <div class="stat-card reveal reveal-delay-3">
-        <div class="stat-num"><span class="count-up" data-target="14">0</span></div>
-        <div class="stat-label">動畫特效<br>類型</div>
-      </div>
-      <div class="stat-card reveal reveal-delay-4">
-        <div class="stat-num"><span class="count-up" data-target="249">0</span></div>
-        <div class="stat-label">JS 互動<br>實作處</div>
-      </div>
-    </div>
-  </div>
-</section>
+    // ════════════════════════════════════════════════════════════
+    // SPARK NEO 頁面資料（Portrait Only, 480×800）
+    // flow: 'auth'|'screensaver'|'menu'|'deposit'|'deposit_envelope'|
+    //       'buy_change'|'cit'|'admin'|'vault'|'tubes'|
+    //       'cash_inventory'|'reports'|'settings'|'misc'
+    // role: 'depositor' | 'cit' | 'admin'
+    // file: 選填，當檔名與 id 不同時使用
+    // ════════════════════════════════════════════════════════════
+    const sparkNeoPages = [
+      // Auth
+      { id: 'log_in',                        title: 'Log In',                        flow: 'auth',             role: 'depositor' },
 
-<!-- SECTION 2 : HTML NAMING -->
-<section id="html-naming">
-  <div class="container">
+      // Screensaver
+      { id: 'screensaver_cashier',            title: 'Screensaver',                   flow: 'screensaver',      role: 'depositor' },
 
-    <div class="reveal">
-      <div class="section-label">02 · HTML Document Production</div>
-      <h2 class="section-title">項目一：產出 HTML 文件</h2>
-      <p class="section-body">
-        UI HTML 元件命名原需在 Adobe XD 圖層面板逐一操作，並透過輸出插件重複設定。導入 AI 後，以結構化命名規範文件驅動自動命名，大幅降低人工介入與錯誤率。
-      </p>
-    </div>
+      // Menu
+      { id: 'menu_clerk_manager',             title: 'Menu (Clerk / Manager)',         flow: 'menu',             role: 'depositor' },
+      { id: 'menu_cash_management',           title: 'Menu Cash Management',           flow: 'menu',             role: 'admin'     },
+      { id: 'menu_cash_management_supervisor',title: 'Menu Cash Management (Supervisor)', flow: 'menu',          role: 'admin'     },
 
-    <div class="section-divider reveal"><div class="section-divider-line"></div><div class="section-divider-num">導入前</div><div class="section-divider-line"></div></div>
+      // Deposit Cash
+      { id: 'deposit_cash',                   title: 'Deposit Cash',                  flow: 'deposit',          role: 'depositor' },
+      { id: 'scan_the_barcode',               title: 'Scan the Barcode',              flow: 'deposit',          role: 'depositor' },
+      { id: 'confirm_barcode',                title: 'Confirm Barcode',               flow: 'deposit',          role: 'depositor' },
+      { id: 'enter_amount',                   title: 'Enter Amount',                  flow: 'deposit',          role: 'depositor' },
+      { id: 'add_more_money',                 title: 'Add More Money',                flow: 'deposit',          role: 'depositor' },
+      { id: 'validating',                     title: 'Validating',                    flow: 'deposit',          role: 'depositor' },
+      { id: 'summary_deposit_result',         title: 'Summary Deposit Result',        flow: 'deposit',          role: 'depositor' },
+      { id: 'summary_deposit_result_alt',     title: 'Summary Deposit Result (Alt)',  flow: 'deposit',          role: 'depositor', file: '(summary_deposit_result)' },
+      { id: 'receipt_printing',               title: 'Receipt Printing',              flow: 'deposit',          role: 'depositor' },
+      { id: 'receipt_printing_alt',           title: 'Receipt Printing (Alt)',        flow: 'deposit',          role: 'depositor', file: 'receipt_printing – 1' },
+      { id: 'manual_deposit',                 title: 'Manual Deposit',                flow: 'deposit',          role: 'depositor' },
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px; font-weight:600; letter-spacing:0.03em;">作業流程 — 每頁平均 60 個元件</p>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-num">1</div>
-          <div class="flow-text">開啟 Adobe XD<br>圖層面板</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">2</div>
-          <div class="flow-text">逐個點選圖層<br>手動輸入命名</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">3</div>
-          <div class="flow-text">進入輸出插件<br>重複設定各元件</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">4</div>
-          <div class="flow-text">執行匯出<br>人工核對命名</div>
-        </div>
-        <div class="flow-step error-step">
-          <div class="flow-num">5</div>
-          <div class="flow-text">發現錯誤<br>回頭重命名重匯出</div>
-        </div>
-      </div>
-    </div>
+      // Deposit Envelope
+      { id: 'deposit_envelope',               title: 'Deposit Envelope',              flow: 'deposit_envelope', role: 'depositor' },
+      { id: 'enter_envelope_description',     title: 'Enter Envelope Description',    flow: 'deposit_envelope', role: 'depositor' },
+      { id: 'summary_add_envelope',           title: 'Summary Add Envelope',          flow: 'deposit_envelope', role: 'depositor' },
 
-    <div class="reveal">
-      <ul class="pain-list">
-        <li>命名工作繁瑣重複，高度依賴注意力，容易出現拼寫或狀態後綴錯誤（如 nor / pre / dis）</li>
-        <li>XD 圖層與輸出插件需分別維護，命名稍有不一致即造成輸出錯誤，難以批次檢核</li>
-        <li>複數文件若需同步修正命名規則，需逐頁逐項手動更改，耗費大量時間</li>
-      </ul>
-    </div>
+      // Buy Change
+      { id: 'buy_change',                     title: 'Buy Change',                    flow: 'buy_change',       role: 'depositor' },
+      { id: 'buy_change_summary',             title: 'Buy Change Summary',            flow: 'buy_change',       role: 'depositor' },
+      { id: 'dispensed',                      title: 'Dispensed',                     flow: 'buy_change',       role: 'depositor' },
+      { id: 'dispensed_alt',                  title: 'Dispensed (Alt)',               flow: 'buy_change',       role: 'depositor', file: '(dispensed)'        },
+      { id: 'remaining_cash',                 title: 'Remaining Cash',                flow: 'buy_change',       role: 'depositor' },
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); margin: 28px 0 12px; font-weight:600; letter-spacing:0.03em;">時間估算</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>作業階段</th>
-            <th>每元件耗時</th>
-            <th>每頁（平均 60 元件）</th>
-            <th>單一專案（平均 12 頁）</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>圖層命名</td>
-            <td>1.5 分鐘</td>
-            <td>90 分鐘</td>
-            <td>18 小時</td>
-          </tr>
-          <tr>
-            <td>插件設定</td>
-            <td>0.5 分鐘</td>
-            <td>30 分鐘</td>
-            <td>6 小時</td>
-          </tr>
-          <tr>
-            <td>錯誤修正（約 20%）</td>
-            <td>—</td>
-            <td>24 分鐘</td>
-            <td>4.8 小時</td>
-          </tr>
-          <tr>
-            <td><strong>合計</strong></td>
-            <td class="highlight"><strong>2 分鐘</strong></td>
-            <td class="highlight"><strong>144 分鐘</strong></td>
-            <td class="highlight"><strong>28.8 小時</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      // CIT
+      { id: 'cit_menu',                       title: 'CIT Menu',                      flow: 'cit',              role: 'cit'       },
+      { id: 'cit_menu_install',               title: 'CIT Menu Install',              flow: 'cit',              role: 'cit'       },
+      { id: 'cit_enter_otp',                  title: 'CIT Enter OTP',                 flow: 'cit',              role: 'cit'       },
+      { id: 'cit_enter_bar_code_manually',    title: 'CIT Enter Barcode Manually',    flow: 'cit',              role: 'cit'       },
+      { id: 'cit_scan_barcode',               title: 'CIT Scan Barcode',              flow: 'cit',              role: 'cit'       },
+      { id: 'cit_scan_barcode_prompt',        title: 'CIT Scan Barcode Prompt',       flow: 'cit',              role: 'cit'       },
+      { id: 'cit_scan_barcode_confirm',       title: 'CIT Scan Barcode Confirm',      flow: 'cit',              role: 'cit'       },
+      { id: 'cit_cash_info',                  title: 'CIT Cash Info',                 flow: 'cit',              role: 'cit'       },
+      { id: 'cit_collect_drop_box',           title: 'CIT Collect Drop Box',          flow: 'cit',              role: 'cit'       },
+      { id: 'cit_install_canvas_bag',         title: 'CIT Install Canvas Bag',        flow: 'cit',              role: 'cit'       },
+      { id: 'cit_lock_drop_box',              title: 'CIT Lock Drop Box',             flow: 'cit',              role: 'cit'       },
+      { id: 'cit_remove_canvas_bag',          title: 'CIT Remove Canvas Bag',         flow: 'cit',              role: 'cit'       },
+      { id: 'cit_unlock_door',                title: 'CIT Unlock Door',               flow: 'cit',              role: 'cit'       },
+      { id: 'cit_unlock_door_alt',            title: 'CIT Unlock Door (Alt)',         flow: 'cit',              role: 'cit',       file: '(cit_unlock_door)'  },
+      { id: 'cit_unlock_drop_box',            title: 'CIT Unlock Drop Box',           flow: 'cit',              role: 'cit'       },
+      { id: 'cit_insert_cover',               title: 'CIT Insert Cover',              flow: 'cit',              role: 'cit'       },
+      { id: 'cit_insert_cover_alt',           title: 'CIT Insert Cover (Alt)',        flow: 'cit',              role: 'cit',       file: '(cit_insert_cover)' },
+      { id: 'canvas_bag_summary',             title: 'Canvas Bag Summary',            flow: 'cit',              role: 'cit'       },
+      { id: 'manual_drop_box_content',        title: 'Manual Drop Box Content',       flow: 'cit',              role: 'cit'       },
 
-    <div class="section-divider reveal"><div class="section-divider-line"></div><div class="section-divider-num">導入後</div><div class="section-divider-line"></div></div>
+      // Admin
+      { id: 'admin_menu',                     title: 'Admin Menu',                    flow: 'admin',            role: 'admin'     },
+      { id: 'admin_settings',                 title: 'Admin Settings',                flow: 'admin',            role: 'admin'     },
+      { id: 'admin_maintenance',              title: 'Admin Maintenance',             flow: 'admin',            role: 'admin'     },
+      { id: 'admin_capacity',                 title: 'Admin Capacity',                flow: 'admin',            role: 'admin'     },
+      { id: 'admin_cash_transfer',            title: 'Admin Cash Transfer',           flow: 'admin',            role: 'admin'     },
+      { id: 'admin_clear_column',             title: 'Admin Clear Column',            flow: 'admin',            role: 'admin'     },
+      { id: 'admin_clear_column_select',      title: 'Admin Clear Column Select',     flow: 'admin',            role: 'admin'     },
+      { id: 'admin_depositing_test',          title: 'Admin Depositing Test',         flow: 'admin',            role: 'admin'     },
+      { id: 'admin_language',                 title: 'Admin Language',                flow: 'admin',            role: 'admin'     },
+      { id: 'admin_offline_pickup',           title: 'Admin Offline Pickup',          flow: 'admin',            role: 'admin'     },
+      { id: 'admin_paper_cut_options',        title: 'Admin Paper Cut Options',       flow: 'admin',            role: 'admin'     },
+      { id: 'admin_self_test',                title: 'Admin Self Test',               flow: 'admin',            role: 'admin'     },
+      { id: 'admin_tube_management',          title: 'Admin Tube Management',         flow: 'admin',            role: 'admin'     },
+      { id: 'admin_tube_setting',             title: 'Admin Tube Setting',            flow: 'admin',            role: 'admin'     },
+      { id: 'admin_add_note_bag_id',          title: 'Admin Add Note Bag ID',         flow: 'admin',            role: 'admin'     },
 
-    <div class="reveal">
-      <p class="section-body" style="margin-bottom: 24px;">
-        建立結構化命名規範文件（<code style="background:var(--surface-2); padding:2px 7px; border-radius:4px; font-size:13px;">MA-UI-Naming.md</code>），Claude Code 依文件自動執行命名與批次修正，設計師只需審核輸出結果。
-      </p>
-    </div>
+      // Unlock Vault
+      { id: 'unlock_vault',                   title: 'Unlock Vault',                  flow: 'vault',            role: 'admin'     },
+      { id: 'unlock_vault_menu',              title: 'Unlock Vault Menu',             flow: 'vault',            role: 'admin'     },
+      { id: 'unlock_vault_prompt',            title: 'Unlock Vault Prompt',           flow: 'vault',            role: 'admin'     },
+      { id: 'unlock_vault_enter_amount',      title: 'Unlock Vault Enter Amount',     flow: 'vault',            role: 'admin'     },
+      { id: 'unlock_vault_confirm',           title: 'Unlock Vault Confirm',          flow: 'vault',            role: 'admin'     },
+      { id: 'unlock_vault_summary',           title: 'Unlock Vault Summary',          flow: 'vault',            role: 'admin'     },
+      { id: 'unlock_vault_close',             title: 'Unlock Vault Close',            flow: 'vault',            role: 'admin'     },
 
-    <div class="compare-split reveal">
-      <div class="compare-panel before">
-        <div class="compare-label">Before · 導入前</div>
-        <div class="compare-metric">
-          <div class="compare-metric-val">144<small style="font-size:18px;">分</small></div>
-          <div class="compare-metric-desc">每頁命名耗時</div>
-        </div>
-        <div class="compare-metric">
-          <div class="compare-metric-val">28.8<small style="font-size:18px;">小時</small></div>
-          <div class="compare-metric-desc">單一專案命名總工時</div>
-        </div>
-        <div class="compare-metric">
-          <div class="compare-metric-val">~20%</div>
-          <div class="compare-metric-desc">命名錯誤需修正比率</div>
-        </div>
-      </div>
-      <div class="compare-panel after">
-        <div class="compare-label">After · 導入後</div>
-        <div class="compare-metric">
-          <div class="compare-metric-val">20<small style="font-size:18px;">分</small></div>
-          <div class="compare-metric-desc">每頁命名耗時 <span class="improve-badge">↓ 86%</span></div>
-        </div>
-        <div class="compare-metric">
-          <div class="compare-metric-val">4<small style="font-size:18px;">小時</small></div>
-          <div class="compare-metric-desc">單一專案命名總工時 <span class="improve-badge">↓ 86%</span></div>
-        </div>
-        <div class="compare-metric">
-          <div class="compare-metric-val">&lt;3%</div>
-          <div class="compare-metric-desc">命名錯誤需修正比率 <span class="improve-badge">↓ 85%</span></div>
-        </div>
-      </div>
-    </div>
+      // Tube Management
+      { id: 'tube_configuration',             title: 'Tube Configuration',            flow: 'tubes',            role: 'admin'     },
+      { id: 'tube_configuration_enter_amount',title: 'Tube Configuration Enter Amount', flow: 'tubes',          role: 'admin'     },
+      { id: 'tube_vend_limit',                title: 'Tube Vend Limit',               flow: 'tubes',            role: 'admin'     },
+      { id: 'tubes_summary',                  title: 'Tubes Summary',                 flow: 'tubes',            role: 'admin'     },
+      { id: 'retrieve_tubes',                 title: 'Retrieve Tubes',                flow: 'tubes',            role: 'admin'     },
+      { id: 'vend_tubes_selection',           title: 'Vend Tubes Selection',          flow: 'tubes',            role: 'admin'     },
+      { id: 'vend_limit',                     title: 'Vend Limit',                    flow: 'tubes',            role: 'admin'     },
+      { id: 'fill_columns_manually',          title: 'Fill Columns Manually',         flow: 'tubes',            role: 'admin'     },
+      { id: 'lock_the_columns',               title: 'Lock the Columns',              flow: 'tubes',            role: 'admin'     },
+      { id: 'unlock_the_columns',             title: 'Unlock the Columns',            flow: 'tubes',            role: 'admin'     },
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); font-weight:600; letter-spacing:0.03em; margin-bottom: 12px;">具體實績</p>
-      <ul class="achieve-list">
-        <li>已建立命名規範文件，含 <strong>73 條</strong>命名規則，涵蓋元素、互動元件、版面全類型</li>
-        <li>跨 <strong>102 個 HTML 文件</strong>共套用 <strong>4,287 次</strong>命名，一致性由 AI 保障</li>
-        <li>複數文件同步批次修正：原需逐頁手動，現可一次指令完成，效率提升約 <strong>90%</strong></li>
-      </ul>
-    </div>
+      // Cash Inventory
+      { id: 'cash_inventory',                 title: 'Cash Inventory',                flow: 'cash_inventory',   role: 'admin'     },
+      { id: 'cash_inventory_summary',         title: 'Cash Inventory Summary',        flow: 'cash_inventory',   role: 'admin'     },
+      { id: 'reserve_change_fund_content',    title: 'Reserve Change Fund Content',   flow: 'cash_inventory',   role: 'admin'     },
 
-  </div>
-</section>
+      // Reports & Receipts
+      { id: 'reports_receipts',               title: 'Reports & Receipts',            flow: 'reports',          role: 'admin'     },
+      { id: 'new_receipt',                    title: 'New Receipt',                   flow: 'reports',          role: 'admin'     },
+      { id: 'new_receipt_alt',                title: 'New Receipt (Alt)',             flow: 'reports',          role: 'admin',     file: 'new_receipt – 1' },
 
-<!-- SECTION 3 : INTERACTION -->
-<section id="interaction">
-  <div class="container">
+      // Settings
+      { id: 'device_setting',                 title: 'Device Setting',                flow: 'settings',         role: 'admin'     },
+      { id: 'printer_setting',                title: 'Printer Setting',               flow: 'settings',         role: 'admin'     },
+      { id: 'enable_receipt_copies',          title: 'Enable Receipt Copies',         flow: 'settings',         role: 'admin'     },
+      { id: 'receipt_copies',                 title: 'Receipt Copies',                flow: 'settings',         role: 'admin'     },
+      { id: 'end_of_day_check',               title: 'End of Day Check',              flow: 'settings',         role: 'admin'     },
+      { id: 'end_of_day_time',                title: 'End of Day Time',               flow: 'settings',         role: 'admin'     },
+      { id: 'transaction_id_characters',      title: 'Transaction ID Characters',     flow: 'settings',         role: 'admin'     },
 
-    <div class="reveal">
-      <div class="section-label">03 · Interactive Effects</div>
-      <h2 class="section-title">項目二：互動特效</h2>
-      <p class="section-body">
-        在完成的 prototype 中加入互動特效，過往需大量查詢外部資源並研讀改寫 CSS / JavaScript，
-        時程壓力下常被迫省略或委由軟體部門協助。導入 AI 後可即時產出，並自動符合現有 UI 視覺風格。
-      </p>
-    </div>
+      // Misc
+      { id: 'artboard_2',                     title: 'Artboard 2',                    flow: 'misc',             role: 'admin',     file: 'Artboard – 2' },
+    ];
 
-    <div class="section-divider reveal"><div class="section-divider-line"></div><div class="section-divider-num">導入前</div><div class="section-divider-line"></div></div>
+    const sparkNeoRoles = [
+      { key: 'depositor', label: 'Depositor' },
+      { key: 'cit',       label: 'CIT'       },
+      { key: 'admin',     label: 'Admin'     },
+    ];
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px; font-weight:600; letter-spacing:0.03em;">作業流程</p>
-      <div class="flow-steps">
-        <div class="flow-step">
-          <div class="flow-num">1</div>
-          <div class="flow-text">確認互動<br>特效需求</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">2</div>
-          <div class="flow-text">搜尋 CodePen<br>/ MDN 範例</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">3</div>
-          <div class="flow-text">研讀理解<br>Code 邏輯</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">4</div>
-          <div class="flow-text">修改套用<br>至現有 UI</div>
-        </div>
-        <div class="flow-step">
-          <div class="flow-num">5</div>
-          <div class="flow-text">反覆測試<br>風格調整</div>
-        </div>
-        <div class="flow-step error-step">
-          <div class="flow-num">6</div>
-          <div class="flow-text">時程不足時<br>移交軟體部門</div>
-        </div>
-      </div>
-    </div>
+    const sparkNeoFlows = [
+      { key: 'auth',             label: 'Auth'               },
+      { key: 'screensaver',      label: 'Screensaver'        },
+      { key: 'menu',             label: 'Menu'               },
+      { key: 'deposit',          label: 'Deposit Cash'       },
+      { key: 'deposit_envelope', label: 'Deposit Envelope'   },
+      { key: 'buy_change',       label: 'Buy Change'         },
+      { key: 'cit',              label: 'CIT'                },
+      { key: 'admin',            label: 'Admin'              },
+      { key: 'vault',            label: 'Unlock Vault'       },
+      { key: 'tubes',            label: 'Tube Management'    },
+      { key: 'cash_inventory',   label: 'Cash Inventory'     },
+      { key: 'reports',          label: 'Reports & Receipts' },
+      { key: 'settings',         label: 'Settings'           },
+      { key: 'misc',             label: 'Misc'               },
+    ];
 
-    <div class="reveal">
-      <ul class="pain-list">
-        <li>設計師需額外投入前端開發知識（CSS keyframe、JavaScript 事件邏輯），分散設計本業時間</li>
-        <li>急件時程下互動特效往往被迫省略，prototype 品質與設計原意有落差</li>
-        <li>委由軟體部門處理需耗費跨部門溝通成本，最終效果仍需多次確認才能吻合設計意圖</li>
-      </ul>
-    </div>
+    // ════════════════════════════════════════════════════════════
+    // CASHPoint PAY 2.0 頁面資料
+    // flow: auth | menu | payment | deposit | withdraw | cash_exchange |
+    //        start_of_day | end_of_day | cit | admin | config | settings | misc
+    // role: depositor | supervisor | cit | admin
+    // ════════════════════════════════════════════════════════════
+    const cashPointPages = [
+      // Auth
+      { id: 'log_in',                       title: 'Log In',                          flow: 'auth',         role: 'depositor'  },
+      { id: 'log_in_v',                      title: 'Log In (Alt)',                    flow: 'auth',         role: 'depositor',  file: '(log_in)'                        },
+      { id: 'log_in_v1',                     title: 'Log In (Alt 1)',                  flow: 'auth',         role: 'depositor',  file: '(log_in)-1'                      },
+      { id: 'log_in_2',                      title: 'Log In – 2',                      flow: 'auth',         role: 'depositor',  file: 'log_in – 2'                      },
+      { id: 'cit_input_otp',                 title: 'CIT Input OTP',                   flow: 'auth',         role: 'cit'        },
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); margin: 28px 0 12px; font-weight:600; letter-spacing:0.03em;">時間估算（每種特效類型）</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>特效類型</th>
-            <th>研究時間</th>
-            <th>改寫套用</th>
-            <th>風格調整</th>
-            <th>合計</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>簡單 Transition</td>
-            <td>15 分鐘</td>
-            <td>20 分鐘</td>
-            <td>15 分鐘</td>
-            <td class="highlight"><strong>50 分鐘</strong></td>
-          </tr>
-          <tr>
-            <td>CSS Keyframe 動畫</td>
-            <td>45 分鐘</td>
-            <td>40 分鐘</td>
-            <td>30 分鐘</td>
-            <td class="highlight"><strong>115 分鐘</strong></td>
-          </tr>
-          <tr>
-            <td>JS 互動效果</td>
-            <td>60 分鐘</td>
-            <td>60 分鐘</td>
-            <td>45 分鐘</td>
-            <td class="highlight"><strong>165 分鐘</strong></td>
-          </tr>
-          <tr>
-            <td>跨部門溝通協作</td>
-            <td colspan="3" style="color:var(--text-secondary);">視需求而定</td>
-            <td class="highlight"><strong>+0.5~2 天</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      // Menu
+      { id: 'menu_depositor',                title: 'Menu Depositor',                  flow: 'menu',         role: 'depositor'  },
+      { id: 'menu_supervisor',               title: 'Menu Supervisor',                 flow: 'menu',         role: 'supervisor' },
+      { id: 'menu_cit',                      title: 'Menu CIT',                        flow: 'menu',         role: 'cit'        },
+      { id: 'welcome_cit',                   title: 'Welcome CIT',                     flow: 'menu',         role: 'cit',        file: 'welcome cit'                     },
+      { id: 'menu_admin',                    title: 'Menu Admin',                      flow: 'menu',         role: 'admin'      },
+      { id: 'admin_welcome',                 title: 'Admin Welcome',                   flow: 'menu',         role: 'admin'      },
+      { id: 'admin_welcome_1',               title: 'Admin Welcome – 1',               flow: 'menu',         role: 'admin',      file: 'admin_welcome-1'                 },
+      { id: 'component',                     title: 'Admin Home (Status Bar)',          flow: 'menu',         role: 'admin'      },
 
-    <div class="section-divider reveal"><div class="section-divider-line"></div><div class="section-divider-num">導入後</div><div class="section-divider-line"></div></div>
+      // Payment
+      { id: 'touch_to_checkout',             title: 'Touch to Check-out',              flow: 'payment',      role: 'depositor',  file: 'Touch to check-out'              },
+      { id: 'scan_a_product',                title: 'Scan a Product',                  flow: 'payment',      role: 'depositor',  file: 'Scan a product'                  },
+      { id: 'payment_information',           title: 'Payment Information',             flow: 'payment',      role: 'depositor',  file: 'Payment Information'             },
+      { id: 'please_pay',                    title: 'Please Pay',                      flow: 'payment',      role: 'depositor',  file: 'Please Pay'                      },
+      { id: 'payment_completed',             title: 'Payment Completed',               flow: 'payment',      role: 'depositor',  file: 'Payment Completed'               },
 
-    <div class="reveal">
-      <p class="section-body" style="margin-bottom: 24px;">
-        直接以自然語言描述互動需求，Claude Code 自動讀取現有 UI 的色彩、字體與排版參數，產出風格一致的動畫效果，無需研讀或改寫外部範例 code。
-      </p>
-    </div>
+      // Deposit
+      { id: 'deposit_cash',                  title: 'Deposit Cash',                    flow: 'deposit',      role: 'depositor',  file: 'Deposit Cash'                    },
+      { id: 'deposit_cash_1',                title: 'Deposit Cash – 1',                flow: 'deposit',      role: 'depositor',  file: 'Deposit Cash-1'                  },
+      { id: 'deposit_banknotes',             title: 'Deposit Banknotes',               flow: 'deposit',      role: 'supervisor' },
+      { id: 'deposit_banknotes_v',           title: 'Deposit Banknotes (Alt)',          flow: 'deposit',      role: 'supervisor', file: '(deposit_banknotes)'             },
+      { id: 'deposit_coin',                  title: 'Deposit Coin',                    flow: 'deposit',      role: 'supervisor' },
+      { id: 'deposit_coin_v',                title: 'Deposit Coin (Alt)',               flow: 'deposit',      role: 'supervisor', file: '(deposit_coin)'                  },
+      { id: 'enter_amount',                  title: 'Enter Amount',                    flow: 'deposit',      role: 'depositor'  },
+      { id: 'enter_amount_1',                title: 'Enter Amount – 1',                flow: 'deposit',      role: 'depositor',  file: 'enter_amount – 1'                },
+      { id: 'enter_document',                title: 'Enter Document',                  flow: 'deposit',      role: 'depositor'  },
+      { id: 'scan_the_barcode',              title: 'Scan the Barcode',                flow: 'deposit',      role: 'depositor'  },
+      { id: 'scan_the_barcode_large_bag',    title: 'Scan the Barcode (Large Bag)',    flow: 'deposit',      role: 'depositor'  },
+      { id: 'scan_the_barcode_list',         title: 'Scan the Barcode List',           flow: 'deposit',      role: 'depositor'  },
+      { id: 'type_the_barcode_add',          title: 'Type the Barcode Add',            flow: 'deposit',      role: 'depositor'  },
+      { id: 'envelope_drop',                 title: 'Envelope Drop',                   flow: 'deposit',      role: 'supervisor' },
+      { id: 'receipt_printing',              title: 'Receipt Printing',                flow: 'deposit',      role: 'depositor'  },
+      { id: 'receipt_printing_v',            title: 'Receipt Printing (Alt)',           flow: 'deposit',      role: 'depositor',  file: '(receipt_printing)'              },
+      { id: 'receipt_printing_dots',         title: 'Receipt Printing…',               flow: 'deposit',      role: 'depositor',  file: 'receipt printing…'          },
 
-    <div class="reveal">
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>指標</th>
-            <th>導入前</th>
-            <th>導入後</th>
-            <th>改善幅度</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>簡單 Transition 實作</td>
-            <td>50 分鐘</td>
-            <td class="after">5 分鐘</td>
-            <td><span class="improve-badge">↓ 90%</span></td>
-          </tr>
-          <tr>
-            <td>CSS Keyframe 動畫</td>
-            <td>115 分鐘</td>
-            <td class="after">15 分鐘</td>
-            <td><span class="improve-badge">↓ 87%</span></td>
-          </tr>
-          <tr>
-            <td>JS 互動效果</td>
-            <td>165 分鐘</td>
-            <td class="after">20 分鐘</td>
-            <td><span class="improve-badge">↓ 88%</span></td>
-          </tr>
-          <tr>
-            <td>風格一致性確認</td>
-            <td>30~60 分鐘／次</td>
-            <td class="after">幾乎為零</td>
-            <td><span class="improve-badge">↓ ~95%</span></td>
-          </tr>
-          <tr>
-            <td>跨部門溝通需求</td>
-            <td>偶發必要</td>
-            <td class="after">近乎不需要</td>
-            <td><span class="improve-badge">↓ ~100%</span></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      // Withdraw
+      { id: 'withdraw_by_amount',            title: 'Withdraw by Amount',              flow: 'withdraw',     role: 'supervisor' },
+      { id: 'withdraw_by_amount_v',          title: 'Withdraw By Amount (Alt)',         flow: 'withdraw',     role: 'supervisor', file: 'Withdraw By Amount'              },
+      { id: 'withdraw_by_deno',              title: 'Withdraw by Deno',                flow: 'withdraw',     role: 'supervisor' },
+      { id: 'withdraw_by_deno_v',            title: 'Withdraw By Deno (Alt)',           flow: 'withdraw',     role: 'supervisor', file: 'Withdraw By Deno'                },
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); font-weight:600; letter-spacing:0.03em; margin-bottom: 12px;">具體實績</p>
-      <ul class="achieve-list">
-        <li>已實作 <strong>14 種</strong> keyframe 動畫類型（fadeIn、marquee、pulse、spin、scanmove、bgSlide、blink 等），覆蓋各主要互動場景</li>
-        <li>已完成 <strong>249 處</strong> JS 互動效果，包含按鈕狀態切換、清單操作、表單互動等核心功能</li>
-        <li>所有動畫特效均自動符合現有 UI 視覺風格，無需額外人工調整色彩或節奏</li>
-      </ul>
-    </div>
+      // Cash Exchange
+      { id: 'cash_exchange',                 title: 'Cash Exchange',                   flow: 'cash_exchange', role: 'depositor' },
+      { id: 'cash_exchange_deposit',         title: 'Cash Exchange Deposit',           flow: 'cash_exchange', role: 'depositor' },
+      { id: 'cash_exchange_deposit_v',       title: 'Cash Exchange Deposit (Alt)',      flow: 'cash_exchange', role: 'depositor', file: '(cash_exchange_deposit)'         },
+      { id: 'exchange_note',                 title: 'Exchange Note',                   flow: 'cash_exchange', role: 'depositor', file: 'exchange note'                   },
+      { id: 'change_error',                  title: 'Change Error',                    flow: 'cash_exchange', role: 'depositor', file: 'Change error'                    },
+      { id: 'change_error_1',                title: 'Change Error – 1',                flow: 'cash_exchange', role: 'depositor', file: 'Change Error-1'                  },
+      { id: 'banknote_rejected',             title: 'Banknote Rejected!',              flow: 'cash_exchange', role: 'depositor', file: 'Banknote Rejected!'              },
 
-  </div>
-</section>
+      // Start of Day
+      { id: 'start_of_day_info',             title: 'Start of Day Info',               flow: 'start_of_day', role: 'supervisor' },
+      { id: 'start_of_day_dispensing',       title: 'Start of Day Dispensing',         flow: 'start_of_day', role: 'supervisor' },
 
-<!-- SECTION 4 : BENEFITS -->
-<section id="benefits">
-  <div class="container">
+      // End of Day
+      { id: 'end_of_day_select',             title: 'End of Day Select',               flow: 'end_of_day',   role: 'supervisor' },
+      { id: 'end_of_day_info',               title: 'End of Day Info',                 flow: 'end_of_day',   role: 'supervisor' },
+      { id: 'end_of_day_deposit',            title: 'End of Day Deposit',              flow: 'end_of_day',   role: 'supervisor' },
+      { id: 'end_of_day_depositing',         title: 'End of Day Depositing',           flow: 'end_of_day',   role: 'supervisor' },
+      { id: 'end_of_day_deposit_result',     title: 'End of Day Deposit Result',       flow: 'end_of_day',   role: 'supervisor' },
+      { id: 'end_of_day_deposit_result_v',   title: 'End of Day Deposit Result (Alt)', flow: 'end_of_day',   role: 'supervisor', file: '(end_of_day_deposit_result)'     },
+      { id: 'shift_changes_completed',       title: 'Shift Changes Completed',         flow: 'end_of_day',   role: 'supervisor' },
 
-    <div class="reveal">
-      <div class="section-label">04 · Overall Impact Analysis</div>
-      <h2 class="section-title">整體效益分析</h2>
-      <p class="section-body">
-        綜合兩項工作項目的效率提升，以一個完整客戶專案為基準進行工時節省估算，並列出量化數據之外的質化效益。
-      </p>
-    </div>
+      // CIT
+      { id: 'cit_lock',                      title: 'CIT Lock',                        flow: 'cit',          role: 'cit'        },
+      { id: 'cit_lock_drop_box',             title: 'CIT Lock Drop Box',               flow: 'cit',          role: 'cit'        },
+      { id: 'cit_unlock_drop_box',           title: 'CIT Unlock Drop Box',             flow: 'cit',          role: 'cit'        },
+      { id: 'cit_open_door',                 title: 'CIT Open Door',                   flow: 'cit',          role: 'cit'        },
+      { id: 'cit_new_cassette',              title: 'CIT New Cassette',                flow: 'cit',          role: 'cit'        },
+      { id: 'cit_install_coinbox',           title: 'CIT Install Coinbox',             flow: 'cit',          role: 'cit'        },
+      { id: 'cit_remove_notes',              title: 'CIT Remove Notes',                flow: 'cit',          role: 'cit'        },
+      { id: 'cit_remove_notes_v',            title: 'CIT Remove Notes (Alt)',           flow: 'cit',          role: 'cit',        file: '(cit_remove_notes)'              },
+      { id: 'cit_remove_coins',              title: 'CIT Remove Coins',                flow: 'cit',          role: 'cit'        },
+      { id: 'cit_remove_coins_v',            title: 'CIT Remove Coins (Alt)',           flow: 'cit',          role: 'cit',        file: '(cit_remove_coins)'              },
+      { id: 'cit_remove_cassette_v',         title: 'CIT Remove Cassette (Alt)',        flow: 'cit',          role: 'cit',        file: '(cit_remove_cassette)'           },
+      { id: 'cit_continue_coin',             title: 'CIT Continue Coin',               flow: 'cit',          role: 'cit'        },
+      { id: 'cit_receipt_printed',           title: 'CIT Receipt Printed',             flow: 'cit',          role: 'cit'        },
+      { id: 'cit_setting',                   title: 'CIT Setting',                     flow: 'cit',          role: 'cit'        },
+      { id: 'cit_setting_1',                 title: 'CIT Setting – 1',                 flow: 'cit',          role: 'cit',        file: 'cit_setting – 1'             },
+      { id: 'install_cassette',              title: 'Install Cassette',                flow: 'cit',          role: 'cit',        file: 'install cassette'                },
+      { id: 'remove_cassette',               title: 'Remove Cassette',                 flow: 'cit',          role: 'cit',        file: 'remove cassette'                 },
+      { id: 'refill_banknotes',              title: 'Refill Banknotes',                flow: 'cit',          role: 'cit',        file: 'Refill Banknotes'                },
+      { id: 'refill_coin',                   title: 'Refill Coin',                     flow: 'cit',          role: 'cit',        file: 'Refill Coin'                     },
+      { id: 'unlock_safe_door',              title: 'Unlock Safe Door',                flow: 'cit',          role: 'cit',        file: 'unlock safe door'                },
+      { id: 'inventory',                     title: 'Inventory',                       flow: 'cit',          role: 'cit'        },
+      { id: 'inventory_v',                   title: 'Inventory (Alt)',                  flow: 'cit',          role: 'cit',        file: '(inventory)'                     },
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); font-weight:600; letter-spacing:0.03em; margin: 32px 0 12px;">工時節省估算（以一個完整客戶專案計）</p>
-      <table class="data-table">
-        <thead>
-          <tr>
-            <th>工作項目</th>
-            <th>導入前</th>
-            <th>導入後</th>
-            <th>節省工時</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>HTML 命名（12 頁）</td>
-            <td>28.8 小時</td>
-            <td class="after">4 小時</td>
-            <td class="highlight"><strong>24.8 小時</strong></td>
-          </tr>
-          <tr>
-            <td>互動特效（平均 15 個）</td>
-            <td>22.5 小時</td>
-            <td class="after">2.5 小時</td>
-            <td class="highlight"><strong>20 小時</strong></td>
-          </tr>
-          <tr>
-            <td><strong>合計</strong></td>
-            <td><strong>51.3 小時</strong></td>
-            <td class="after"><strong>6.5 小時</strong></td>
-            <td class="highlight"><strong>44.8 小時</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      // Admin
+      { id: 'cash_adjustment',               title: 'Cash Adjustment',                 flow: 'admin',        role: 'admin',      file: 'Cash Adjustment'                 },
+      { id: 'admin_maintenance',             title: 'Admin Maintenance',               flow: 'admin',        role: 'admin'      },
+      { id: 'admin_self_test',               title: 'Admin Self Test',                 flow: 'admin',        role: 'admin'      },
+      { id: 'admin_self_test_1',             title: 'Admin Self Test – 1',             flow: 'admin',        role: 'admin',      file: 'admin_self_test – 1'         },
+      { id: 'admin_self_test_2',             title: 'Admin Self Test – 2',             flow: 'admin',        role: 'admin',      file: 'admin_self_test – 2'         },
+      { id: 'admin_recycler_module_settings',title: 'Admin Recycler Module Settings',  flow: 'admin',        role: 'admin'      },
+      { id: 'admin_recycler_module_settings_1', title: 'Admin Recycler Module Settings – 1', flow: 'admin', role: 'admin',      file: 'admin_recycler_module_settings – 1' },
+      { id: 'maintenance_mode',              title: 'Maintenance Mode',                flow: 'admin',        role: 'admin',      file: 'Maintenance Mode'                },
+      { id: 'maintenance_mode2',             title: 'Maintenance Mode 2',              flow: 'admin',        role: 'admin',      file: 'Maintenance Mode2'               },
+      { id: 'software_update',               title: 'Software Update',                 flow: 'admin',        role: 'admin',      file: 'Software Update'                 },
+      { id: 'information',                   title: 'Information',                     flow: 'admin',        role: 'admin',      file: 'Information'                     },
+      { id: 'report_a_problem',              title: 'Report a Problem',                flow: 'admin',        role: 'admin',      file: 'Report a Problem'                },
+      { id: 'service_doors',                 title: 'Service Doors',                   flow: 'admin',        role: 'admin',      file: 'Service Doors'                   },
+      { id: 'scanner_test',                  title: 'Scanner Test',                    flow: 'admin',        role: 'admin',      file: 'Scanner Test'                    },
+      { id: 'sensor_data',                   title: 'Sensor Data',                     flow: 'admin',        role: 'admin',      file: 'Sensor Data'                     },
 
-    <div class="summary-row reveal">
-      <div class="summary-big-num"><span class="count-up" data-target="44">0</span><span style="font-size:32px;">.8h</span></div>
-      <div class="summary-desc">
-        <h3>每個專案節省 44.8 小時 UI 技術執行工時</h3>
-        <p>
-          本數據針對 <strong style="color:rgba(255,255,255,0.85);">HTML 命名與互動特效</strong> 兩項技術執行工作，
-          非設計全流程工時。在這兩個環節內，工時降低約 <strong style="color:rgba(255,255,255,0.85);">87%</strong>；
-          估算這兩項作業佔 UI 設計整體技術作業比重約 40～50%，
-          對應整體 UI 技術執行效率提升約 <strong style="color:rgba(255,255,255,0.85);">35～40%</strong>。
-        </p>
-      </div>
-    </div>
+      // Config
+      { id: 'admin_config',                  title: 'Admin Config',                    flow: 'config',       role: 'admin'      },
+      { id: 'admin_config_1',                title: 'Admin Config – 1',                flow: 'config',       role: 'admin',      file: 'admin_config – 1'            },
+      { id: 'banknote_config',               title: 'Banknote Config',                 flow: 'config',       role: 'admin'      },
+      { id: 'banknote_config_1',             title: 'Banknote Config – 1',             flow: 'config',       role: 'admin',      file: 'banknote_config – 1'         },
+      { id: 'banknote_config_2',             title: 'Banknote Config – 2',             flow: 'config',       role: 'admin',      file: 'banknote_config – 2'         },
+      { id: 'banknote_config_3',             title: 'Banknote Config – 3',             flow: 'config',       role: 'admin',      file: 'banknote_config – 3'         },
+      { id: 'config_banknote',               title: 'Config, Banknote',                flow: 'config',       role: 'admin',      file: 'Config, Banknote'                },
+      { id: 'banknote_sensor',               title: 'Banknote Sensor',                 flow: 'config',       role: 'admin'      },
+      { id: 'device_setting_v',              title: 'Device Setting (Alt)',             flow: 'config',       role: 'admin',      file: 'Device Setting'                  },
+      { id: 'device_setting',                title: 'Device Setting',                  flow: 'config',       role: 'admin'      },
+      { id: 'device_setting_1',              title: 'Device Setting – 1',              flow: 'config',       role: 'admin',      file: 'device_setting – 1'          },
+      { id: 'printer_setting',               title: 'Printer Setting',                 flow: 'config',       role: 'admin'      },
+      { id: 'printer_setting_1',             title: 'Printer Setting – 1',             flow: 'config',       role: 'admin',      file: 'printer_setting – 1'         },
+      { id: 'setting_port',                  title: 'Setting Port',                    flow: 'config',       role: 'admin'      },
 
-    <div class="reveal">
-      <p style="font-size:13px; color:var(--text-secondary); font-weight:600; letter-spacing:0.03em; margin-bottom: 20px;">質化效益</p>
-      <div class="benefit-grid">
-        <div class="benefit-item">
-          <div class="benefit-icon">🎯</div>
-          <div class="benefit-text">
-            <strong>設計聚焦</strong>
-            設計師可將省下的時間完全投入 UI 排版、視覺細節與 UX 流程規劃，回歸設計本業。
-          </div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">⭐</div>
-          <div class="benefit-text">
-            <strong>Prototype 品質提升</strong>
-            互動特效不再因時程壓力而省略，所有 prototype 均可達到高擬真度的互動呈現。
-          </div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">📐</div>
-          <div class="benefit-text">
-            <strong>命名一致性</strong>
-            AI 嚴格依規範文件執行，命名一致性大幅提升，降低設計稿與開發端的溝通落差。
-          </div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">🚀</div>
-          <div class="benefit-text">
-            <strong>跨部門溝通減少</strong>
-            互動特效可由設計師直接完成，減少需委外協助的情況，加速專案交付速度。
-          </div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">📚</div>
-          <div class="benefit-text">
-            <strong>知識文件化</strong>
-            命名規範 MD 文件形成可複用的設計資產，新成員可快速上手，降低知識斷層風險。
-          </div>
-        </div>
-        <div class="benefit-item">
-          <div class="benefit-icon">🔄</div>
-          <div class="benefit-text">
-            <strong>批次修正能力</strong>
-            複數文件可一次指令同步修正，消除以往逐頁手動修改的時間損耗。
-          </div>
-        </div>
-      </div>
-    </div>
+      // Settings
+      { id: 'admin_settings',                title: 'Admin Settings',                  flow: 'settings',     role: 'admin'      },
+      { id: 'account_settings',              title: 'Account Settings',                flow: 'settings',     role: 'admin',      file: 'Account Settings'                },
+      { id: 'account_settings_1',            title: 'Account Settings – 1',            flow: 'settings',     role: 'admin',      file: 'Account Settings – 1'        },
+      { id: 'account_detail',                title: 'Account Detail',                  flow: 'settings',     role: 'admin',      file: 'Account Detail'                  },
+      { id: 'setup',                         title: 'Setup',                           flow: 'settings',     role: 'admin',      file: 'Setup'                           },
+      { id: 'advance_setting',               title: 'Advance Setting',                 flow: 'settings',     role: 'admin',      file: 'Advance Setting-'                },
+      { id: 'transaction_search',            title: 'Transaction Search',              flow: 'settings',     role: 'admin',      file: 'Transaction Search'              },
+      { id: 'transaction_search_neg',        title: 'Transaction Search (Empty)',       flow: 'settings',     role: 'admin',      file: 'Transaction Search-'             },
+      { id: 'users_work_shifts',             title: 'Users Work Shifts',               flow: 'settings',     role: 'admin'      },
+      { id: 'users_work_shifts_1',           title: 'Users Work Shifts – 1',           flow: 'settings',     role: 'admin',      file: 'users_work_shifts – 1'       },
+      { id: 'inventory_alert',               title: 'Inventory Alert',                 flow: 'settings',     role: 'admin',      file: 'Inventory Alert-'                },
 
-    <div class="conclusion-card reveal">
-      <h3>結論與建議</h3>
-      <p>
-        導入 Claude Code AI 對市場行銷部 UI 設計工作中的技術執行環節帶來了顯著且可量化的效率提升。
-        在 <strong>HTML 命名</strong>與<strong>互動特效</strong>兩個具體工項中，工時各自降低約 86～90%，
-        每個客戶專案累計節省 <strong>44.8 小時</strong>技術執行時間，
-        設計師可將省下的精力重新聚焦於視覺設計、UX 流程與創意決策。
-        建議繼續擴大 Claude Code 的應用範圍，下一步可評估導入 Workflow 自動化流程與 Prototype 驗證機制。
-      </p>
-    </div>
+      // Misc
+      { id: 'cancel',                        title: 'Cancel',                          flow: 'misc',         role: 'depositor',  file: 'Cancel'                          },
+      { id: 'dialog_confirm',                title: 'Dialog Confirm',                  flow: 'misc',         role: 'depositor',  file: '(dialog_confirm)'                },
+      { id: 'dialog_confirm_1',              title: 'Dialog Confirm – 1',              flow: 'misc',         role: 'depositor',  file: '(dialog_confirm)-1'              },
+    ];
 
-  </div>
-</section>
+    const cashPointRoles = [
+      { key: 'depositor',  label: 'Depositor'  },
+      { key: 'supervisor', label: 'Supervisor' },
+      { key: 'cit',        label: 'CIT'        },
+      { key: 'admin',      label: 'Admin'      },
+    ];
 
-<!-- FOOTER -->
-<footer>
-  <div class="footer-left">
-    <div><strong>市場行銷部 / UI設計</strong> · 內部報告</div>
-    <div style="margin-top:4px;">評估期間：2026 年 4 月～6 月 ｜ 使用工具：Claude Code AI (claude.ai/code)</div>
-  </div>
-  <div style="display:flex; gap:12px; align-items:center;">
-    <button onclick="window.print()" class="footer-badge" style="cursor:pointer; border:none; background:var(--surface-2); color:var(--text-secondary); padding:8px 18px; border-radius:20px; font-size:12px; font-weight:600; letter-spacing:0.03em; transition:all 0.2s;" onmouseover="this.style.background='#1d1d1f';this.style.color='#fff'" onmouseout="this.style.background='var(--surface-2)';this.style.color='var(--text-secondary)'">列印 / 匯出 PDF</button>
-    <div class="footer-badge">claude.ai/code</div>
-  </div>
-</footer>
+    const cashPointFlows = [
+      { key: 'auth',         label: 'Auth'          },
+      { key: 'menu',         label: 'Menu'          },
+      { key: 'payment',      label: 'Payment'       },
+      { key: 'deposit',      label: 'Deposit'       },
+      { key: 'withdraw',     label: 'Withdraw'      },
+      { key: 'cash_exchange',label: 'Cash Exchange' },
+      { key: 'start_of_day', label: 'Start of Day'  },
+      { key: 'end_of_day',   label: 'End of Day'    },
+      { key: 'cit',          label: 'CIT'           },
+      { key: 'admin',        label: 'Admin'         },
+      { key: 'config',       label: 'Config'        },
+      { key: 'settings',     label: 'Settings'      },
+      { key: 'misc',         label: 'Misc'          },
+    ];
 
-<script>
-  // Intersection Observer for reveal animations
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1 });
+    // ════════════════════════════════════════════════════════════
+    // KUAN/BEAM 頁面資料（Landscape only）
+    // ════════════════════════════════════════════════════════════
+    const kuanBeamPages = [
+      { id: 'main_menu', title: 'Main Menu', flow: 'menu', role: 'admin', file: 'main_menu_KUAN_BEAM(L)' },
+    ];
 
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const kuanBeamRoles = [
+      { key: 'admin', label: 'Admin' },
+    ];
 
-  // Count-up animation
-  function animateCount(el) {
-    const target = +el.dataset.target;
-    const duration = 1200;
-    const start = performance.now();
-    function step(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const ease = 1 - Math.pow(1 - progress, 3);
-      el.textContent = Math.floor(ease * target).toLocaleString();
-      if (progress < 1) requestAnimationFrame(step);
-      else el.textContent = target.toLocaleString();
+    const kuanBeamFlows = [
+      { key: 'menu', label: 'Menu' },
+    ];
+
+    // ════════════════════════════════════════════════════════════
+    // CASHIER 頁面資料（Portrait Only）
+    // ════════════════════════════════════════════════════════════
+    const cashierPages = [
+      { id: 'cash_exchange', title: 'Cash Exchange', flow: 'cash_exchange', role: 'depositor' },
+    ];
+
+    const cashierRoles = [
+      { key: 'depositor', label: 'Depositor' },
+    ];
+
+    const cashierFlows = [
+      { key: 'cash_exchange', label: 'Cash Exchange' },
+    ];
+
+    // ════════════════════════════════════════════════════════════
+    // CASHIER Payment 頁面資料
+    // ════════════════════════════════════════════════════════════
+    const cashierPayPages = [
+      { id: 'payment_homepage',     title: 'Payment Homepage',     flow: 'payment', role: 'depositor' },
+      { id: 'payment_enter_amount', title: 'Payment Enter Amount', flow: 'payment', role: 'depositor' },
+      { id: 'payment_scan_qr',      title: 'Payment Scan QR',      flow: 'payment', role: 'depositor' },
+      { id: 'payment_pay',          title: 'Payment Pay',          flow: 'payment', role: 'depositor' },
+      { id: 'payment_completed',    title: 'Payment Completed',    flow: 'payment', role: 'depositor' },
+    ];
+
+    const cashierPayRoles = [
+      { key: 'depositor', label: 'Depositor' },
+    ];
+
+    const cashierPayFlows = [
+      { key: 'payment', label: 'Payment' },
+    ];
+
+    // ── Helpers ───────────────────────────────────────────────────
+    function groupHeaderHTML(label, count) {
+      return `
+        <div class="group-header">
+          <span class="group-label">${label}</span>
+          <span class="group-count">${count}</span>
+          <span class="group-rule"></span>
+        </div>`;
     }
-    requestAnimationFrame(step);
-  }
 
-  const countObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        animateCount(e.target);
-        countObserver.unobserve(e.target);
+    // ── mMission render ───────────────────────────────────────────
+    function sectionHTML(page, num) {
+      const n = String(num).padStart(2, '0');
+      const s = page.id;
+      return `
+        <section class="page-section">
+          <div class="section-header">
+            <span class="section-num">${n}</span>
+            <span class="section-title">${page.title}</span>
+            <code class="section-slug">${s}</code>
+          </div>
+          <div class="orientations">
+            <div class="orient-item">
+              <div class="orient-meta">
+                <span class="badge badge-l">L</span>
+                <span class="orient-label">Landscape</span>
+                <span class="orient-dim">1920 \xd7 1080</span>
+              </div>
+              <img class="orient-img" src="./${s}(L).png" alt="${page.title} – Landscape" loading="lazy">
+            </div>
+            <div class="orient-item">
+              <div class="orient-meta">
+                <span class="badge badge-p">P</span>
+                <span class="orient-label">Portrait</span>
+                <span class="orient-dim">1080 \xd7 1920</span>
+              </div>
+              <img class="orient-img" src="./${s}(P).png" alt="${page.title} – Portrait" loading="lazy">
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderView(viewKey) {
+      const container = document.getElementById('layout-container');
+      const view = classifications[viewKey];
+      let html = '';
+      let num = 1;
+      view.groups.forEach(group => {
+        const grouped = pages.filter(p => view.getGroup(p) === group.key);
+        if (!grouped.length) return;
+        html += groupHeaderHTML(group.label, grouped.length);
+        grouped.forEach(p => { html += sectionHTML(p, num++); });
+      });
+      fadeIn(container, html);
+    }
+
+    // ── SPARK NEO render ──────────────────────────────────────────
+    function neoItemHTML(p) {
+      const filename = p.file || p.id;
+      return `
+        <div class="neo-item">
+          <img src="./SPARK NEO/${filename}.png" alt="${p.title}" loading="lazy">
+          <span class="neo-title">${p.title}</span>
+          <span class="neo-slug">${p.file || p.id}</span>
+        </div>`;
+    }
+
+    function renderSparkNeo(viewKey) {
+      const container = document.getElementById('layout-container');
+      const groups = viewKey === 'role' ? sparkNeoRoles : sparkNeoFlows;
+      const getKey  = viewKey === 'role' ? p => p.role  : p => p.flow;
+      let html = '';
+      groups.forEach(group => {
+        const grouped = sparkNeoPages.filter(p => getKey(p) === group.key);
+        if (!grouped.length) return;
+        html += groupHeaderHTML(group.label, grouped.length);
+        html += '<div class="neo-gallery">';
+        grouped.forEach(p => { html += neoItemHTML(p); });
+        html += '</div>';
+      });
+      fadeIn(container, html);
+    }
+
+    // ── CASHPoint PAY 2.0 render ──────────────────────────────────
+    function cashItemHTML(p) {
+      const filename = p.file || p.id;
+      return `
+        <div class="neo-item">
+          <img src="./CASHPoint PAY 2.0/${filename}.png" alt="${p.title}" loading="lazy">
+          <span class="neo-title">${p.title}</span>
+          <span class="neo-slug">${p.file || p.id}</span>
+        </div>`;
+    }
+
+    function renderCashPoint(viewKey) {
+      const container = document.getElementById('layout-container');
+      const groups = viewKey === 'role' ? cashPointRoles : cashPointFlows;
+      const getKey  = viewKey === 'role' ? p => p.role  : p => p.flow;
+      let html = '';
+      groups.forEach(group => {
+        const grouped = cashPointPages.filter(p => getKey(p) === group.key);
+        if (!grouped.length) return;
+        html += groupHeaderHTML(group.label, grouped.length);
+        html += '<div class="neo-gallery">';
+        grouped.forEach(p => { html += cashItemHTML(p); });
+        html += '</div>';
+      });
+      fadeIn(container, html);
+    }
+
+    // ── KUAN/BEAM render ──────────────────────────────────────────
+    function kuanItemHTML(p) {
+      const filename = p.file || p.id;
+      return `
+        <div class="kb-item">
+          <img src="./KUAN BEAM/${filename}.png" alt="${p.title}" loading="lazy">
+          <span class="neo-title">${p.title}</span>
+          <span class="neo-slug">${p.file || p.id}</span>
+        </div>`;
+    }
+
+    function renderKuanBeam(viewKey) {
+      const container = document.getElementById('layout-container');
+      const groups = viewKey === 'role' ? kuanBeamRoles : kuanBeamFlows;
+      const getKey  = viewKey === 'role' ? p => p.role  : p => p.flow;
+      let html = '';
+      groups.forEach(group => {
+        const grouped = kuanBeamPages.filter(p => getKey(p) === group.key);
+        if (!grouped.length) return;
+        html += groupHeaderHTML(group.label, grouped.length);
+        html += '<div class="kb-gallery">';
+        grouped.forEach(p => { html += kuanItemHTML(p); });
+        html += '</div>';
+      });
+      fadeIn(container, html);
+    }
+
+    // ── CASHIER render ────────────────────────────────────────────
+    function cashierItemHTML(p, n) {
+      const s = p.file || p.id;
+      return `
+        <section class="page-section">
+          <div class="section-header">
+            <span class="section-num">${n}</span>
+            <span class="section-title">${p.title}</span>
+            <code class="section-slug">${s}</code>
+          </div>
+          <div class="orientations">
+            <div class="orient-item">
+              <div class="orient-meta">
+                <span class="badge badge-l">L</span>
+                <span class="orient-label">Landscape</span>
+              </div>
+              <img class="orient-img" src="./CASHIER/${s}(L).png" alt="${p.title} – Landscape" loading="lazy">
+            </div>
+            <div class="orient-item">
+              <div class="orient-meta">
+                <span class="badge badge-p">P</span>
+                <span class="orient-label">Portrait</span>
+              </div>
+              <img class="orient-img" src="./CASHIER/${s}(P).png" alt="${p.title} – Portrait" loading="lazy">
+            </div>
+          </div>
+        </section>`;
+    }
+
+    function renderCashier(viewKey) {
+      const container = document.getElementById('layout-container');
+      const groups = viewKey === 'role' ? cashierRoles : cashierFlows;
+      const getKey  = viewKey === 'role' ? p => p.role  : p => p.flow;
+      let html = '';
+      groups.forEach(group => {
+        const grouped = cashierPages.filter(p => getKey(p) === group.key);
+        if (!grouped.length) return;
+        html += groupHeaderHTML(group.label, grouped.length);
+        grouped.forEach((p, i) => { html += cashierItemHTML(p, i + 1); });
+      });
+      fadeIn(container, html);
+    }
+
+    function renderCashierTree() {
+      renderRoleTree(
+        cashierPages,
+        cashierRoles,
+        p => `./CASHIER/${p.file || p.id}(P).png`,
+        p => `<img class="tree-thumb tree-thumb-l" src="./CASHIER/${p.file || p.id}(L).png" alt="">
+              <img class="tree-thumb tree-thumb-p" src="./CASHIER/${p.file || p.id}(P).png" alt="">`,
+        'cashier'
+      );
+    }
+
+    // ── CASHIER Payment render ────────────────────────────────────
+    function cashierPayItemHTML(p) {
+      const filename = p.file || p.id;
+      return `
+        <div class="neo-item">
+          <img src="./CASHIER Payment/${filename}.png" alt="${p.title}" loading="lazy">
+          <span class="neo-title">${p.title}</span>
+          <span class="neo-slug">${filename}</span>
+        </div>`;
+    }
+
+    function renderCashierPay(viewKey) {
+      const container = document.getElementById('layout-container');
+      const groups = viewKey === 'role' ? cashierPayRoles : cashierPayFlows;
+      const getKey  = viewKey === 'role' ? p => p.role  : p => p.flow;
+      let html = '';
+      groups.forEach(group => {
+        const grouped = cashierPayPages.filter(p => getKey(p) === group.key);
+        if (!grouped.length) return;
+        html += groupHeaderHTML(group.label, grouped.length);
+        html += '<div class="neo-gallery">';
+        grouped.forEach(p => { html += cashierPayItemHTML(p); });
+        html += '</div>';
+      });
+      fadeIn(container, html);
+    }
+
+    function renderCashierPayTree() {
+      renderRoleTree(
+        cashierPayPages,
+        cashierPayRoles,
+        p => `./CASHIER Payment/${p.file || p.id}.png`,
+        p => `<img class="tree-thumb tree-thumb-p" src="./CASHIER Payment/${p.file || p.id}.png" alt="">`,
+        'cashier-payment'
+      );
+    }
+
+    // ── Tree view render ──────────────────────────────────────────
+    function treeOrderKey(storageKey, roleKey) {
+      return 'tree-order|' + storageKey + '|' + roleKey;
+    }
+
+    // ── Tree custom data ──────────────────────────────────────────
+    let _treeDragSrc = null;
+    let _treeCtx    = null; // { storageKey, pagesArr, mainSrcFn, thumbsFn }
+
+    function customKey(sk, rk, fk) {
+      return 'tree-custom|' + sk + '|' + rk + (fk ? '|' + fk : '');
+    }
+    function getCustom(sk, rk, fk) {
+      try { return Object.assign({refs:[], hidden:[]}, JSON.parse(localStorage.getItem(customKey(sk, rk, fk)))); }
+      catch(e) { return {refs:[], hidden:[]}; }
+    }
+    function setCustom(sk, rk, fk, data) {
+      localStorage.setItem(customKey(sk, rk, fk), JSON.stringify(data));
+    }
+    function saveBodyOrder(body, sk) {
+      const rk = body.dataset.role, fk = body.dataset.flow || '';
+      const ok = treeOrderKey(sk, fk ? rk + ':' + fk : rk);
+      localStorage.setItem(ok, JSON.stringify([...body.querySelectorAll('.tree-item')].map(i => i.dataset.id)));
+    }
+
+    function treeItemHTML(p, mainSrcFn, thumbsFn, isRef) {
+      return `
+        <div class="tree-item${isRef ? ' tree-item-ref' : ''}" draggable="true"
+             data-id="${p.id}" data-src="${mainSrcFn(p)}" data-alt="${p.title}"
+             ${isRef ? 'data-ref="true"' : ''}>
+          <span class="drag-handle">⠿</span>
+          <div class="tree-thumbs">${thumbsFn(p)}</div>
+          <div class="tree-meta">
+            <span class="tree-item-title">${p.title}</span>
+            <span class="tree-item-slug">${p.file || p.id}</span>
+          </div>
+          ${isRef ? '<span class="tree-ref-badge">↗ 參照</span>' : ''}
+          <button class="tree-item-remove" title="移除">×</button>
+        </div>`;
+    }
+
+    function applyOrder(pages, storageKey) {
+      const saved = localStorage.getItem(storageKey);
+      if (!saved) return pages;
+      try {
+        const order = JSON.parse(saved);
+        const ordered = order.map(id => pages.find(p => p.id === id)).filter(Boolean);
+        const inOrder = new Set(ordered.map(p => p.id));
+        pages.filter(p => !inOrder.has(p.id)).forEach(p => ordered.push(p));
+        return ordered;
+      } catch(e) { return pages; }
+    }
+
+    function buildBodyPages(pagesArr, sk, rk, fk, defaultPages) {
+      const custom = getCustom(sk, rk, fk);
+      const filtered = defaultPages.filter(p => !custom.hidden.includes(p.id));
+      const refs = custom.refs.map(id => pagesArr.find(p => p.id === id)).filter(Boolean);
+      const all = [...filtered, ...refs.filter(r => !filtered.find(p => p.id === r.id))];
+      const ok = treeOrderKey(sk, fk ? rk + ':' + fk : rk);
+      return { pages: applyOrder(all, ok), custom };
+    }
+
+    function renderRoleTree(pagesArr, roles, mainSrcFn, thumbsFn, storageKey, getBranches) {
+      // getBranches: optional function (roleKey) =>
+      //   { pre: [ids], flows: [{key, label, getKey?}] } | [{key, label, getKey?}] | null
+      // getKey on each flow defaults to p => p.branch
+      const container = document.getElementById('layout-container');
+      let html = '';
+      roles.forEach(role => {
+        const grouped = pagesArr.filter(p => p.role === role.key);
+        if (!grouped.length) return;
+
+        const cfg = getBranches ? getBranches(role.key) : null;
+        const flows   = cfg ? (Array.isArray(cfg) ? cfg : (cfg.flows || [])) : null;
+        const preIds  = cfg && !Array.isArray(cfg) ? (cfg.pre || []) : [];
+        let bodyContent = '';
+
+        if (flows && flows.length) {
+          const matched = new Set();
+          let preSection = '';
+          let branchesHTML = '';
+
+          // Pre-flow pages — above the branches row (search all pages, not just this role)
+          if (preIds.length) {
+            const prePages = preIds.map(id => pagesArr.find(p => p.id === id)).filter(Boolean);
+            prePages.forEach(p => matched.add(p.id));
+            const { pages: bodyPages, custom } = buildBodyPages(pagesArr, storageKey, role.key, '_pre', prePages);
+            const items = bodyPages.map(p => treeItemHTML(p, mainSrcFn, thumbsFn, custom.refs.includes(p.id))).join('');
+            preSection = `
+              <div class="tree-body tree-body-pre" data-role="${role.key}" data-flow="_pre">${items}</div>
+              <div class="tree-flows-divider"><span>功能流程</span></div>`;
+          }
+
+          // Collect branches into horizontal row
+          flows.forEach(br => {
+            const accessor = br.getKey || (p => p.branch);
+            const defaultPages = grouped.filter(p => accessor(p) === br.key);
+            defaultPages.forEach(p => matched.add(p.id));
+            const { pages: bodyPages, custom } = buildBodyPages(pagesArr, storageKey, role.key, br.key, defaultPages);
+            const items = bodyPages.map(p => treeItemHTML(p, mainSrcFn, thumbsFn, custom.refs.includes(p.id))).join('');
+            branchesHTML += `
+              <div class="tree-branch">
+                <div class="tree-branch-header" onclick="this.classList.toggle('collapsed')">
+                  <span class="tree-branch-caret">▼</span>
+                  <span class="tree-branch-label">${br.label}</span>
+                  <span class="tree-branch-count">${bodyPages.length}</span>
+                </div>
+                <div class="tree-branch-body">
+                  <div class="tree-body" data-role="${role.key}" data-flow="${br.key}">${items}</div>
+                  <button class="tree-add-btn" data-role="${role.key}" data-flow="${br.key}">＋ 新增頁面</button>
+                </div>
+              </div>`;
+          });
+
+          // Catch-all
+          const otherPages = grouped.filter(p => !matched.has(p.id));
+          if (otherPages.length) {
+            const { pages: bodyPages, custom } = buildBodyPages(pagesArr, storageKey, role.key, '_other', otherPages);
+            const items = bodyPages.map(p => treeItemHTML(p, mainSrcFn, thumbsFn, custom.refs.includes(p.id))).join('');
+            branchesHTML += `
+              <div class="tree-branch tree-branch-catch">
+                <div class="tree-branch-header tree-branch-other" onclick="this.classList.toggle('collapsed')">
+                  <span class="tree-branch-caret">▼</span>
+                  <span class="tree-branch-label">其他</span>
+                  <span class="tree-branch-count">${bodyPages.length}</span>
+                </div>
+                <div class="tree-branch-body">
+                  <div class="tree-body" data-role="${role.key}" data-flow="_other">${items}</div>
+                  <button class="tree-add-btn" data-role="${role.key}" data-flow="_other">＋ 新增頁面</button>
+                </div>
+              </div>`;
+          }
+
+          bodyContent = preSection + `<div class="tree-branches-row">${branchesHTML}</div>`;
+        } else {
+          const { pages: bodyPages, custom } = buildBodyPages(pagesArr, storageKey, role.key, '', grouped);
+          const items = bodyPages.map(p => treeItemHTML(p, mainSrcFn, thumbsFn, custom.refs.includes(p.id))).join('');
+          bodyContent = `
+            <div class="tree-body" data-role="${role.key}">${items}</div>
+            <button class="tree-add-btn" data-role="${role.key}">＋ 新增頁面</button>`;
+        }
+
+        html += `
+          <div class="tree-group${flows && flows.length ? ' tree-group--branched' : ''}">
+            <div class="tree-header" onclick="this.classList.toggle('collapsed')">
+              <span class="tree-caret">▼</span>
+              <span class="group-label">${role.label}</span>
+              <span class="group-count">${grouped.length}</span>
+              <span class="group-rule"></span>
+            </div>
+            <div class="tree-group-body">${bodyContent}</div>
+          </div>`;
+      });
+      fadeIn(container, html, () => setupTreeInteractions(storageKey, pagesArr, mainSrcFn, thumbsFn));
+    }
+
+    function renderMmTree() {
+      const mmBranches = {
+        depositor: {
+          pre:   ['screensaver', 'log_in', 'menu_depositor'],
+          flows: [
+            { key: 'deposit_cash',        label: 'Deposit Cash'        },
+            { key: 'manual_deposit',      label: 'Manual Deposit'      },
+            { key: 'transaction_history', label: 'Transaction History' },
+          ],
+        },
+      };
+      renderRoleTree(
+        pages,
+        classifications.role.groups,
+        p => `./${p.id}(P).png`,
+        p => `<img class="tree-thumb tree-thumb-l" src="./${p.id}(L).png" alt="">
+              <img class="tree-thumb tree-thumb-p" src="./${p.id}(P).png" alt="">`,
+        'mmission',
+        roleKey => mmBranches[roleKey] || null
+      );
+    }
+
+    // Auto-generate getBranches from a flows array (using p.flow as key)
+    function flowBasedBranches(pagesArr, flowsArr) {
+      const flowMap = {};
+      flowsArr.forEach(f => { flowMap[f.key] = f.label; });
+      return roleKey => {
+        const rolePages = pagesArr.filter(p => p.role === roleKey);
+        const branches = flowsArr
+          .filter(f => rolePages.some(p => p.flow === f.key))
+          .map(f => ({ key: f.key, label: f.label, getKey: p => p.flow }));
+        return branches.length > 1 ? { flows: branches } : null;
+      };
+    }
+
+    function renderNeoTree() {
+      const autoFlows = flowBasedBranches(sparkNeoPages, sparkNeoFlows);
+      const neoBranches = roleKey => {
+        if (roleKey === 'depositor') {
+          return {
+            pre: ['screensaver_cashier', 'log_in'],
+            flows: sparkNeoFlows
+              .filter(f => f.key !== 'auth' && f.key !== 'screensaver')
+              .filter(f => sparkNeoPages.some(p => p.role === 'depositor' && p.flow === f.key))
+              .map(f => ({ key: f.key, label: f.label, getKey: p => p.flow })),
+          };
+        }
+        return autoFlows(roleKey);
+      };
+      renderRoleTree(
+        sparkNeoPages,
+        sparkNeoRoles,
+        p => `./SPARK NEO/${p.file||p.id}.png`,
+        p => `<img class="tree-thumb tree-thumb-p" src="./SPARK NEO/${p.file||p.id}.png" alt="">`,
+        'spark-neo',
+        neoBranches
+      );
+    }
+
+    function renderCashPointTree() {
+      renderRoleTree(
+        cashPointPages,
+        cashPointRoles,
+        p => `./CASHPoint PAY 2.0/${p.file||p.id}.png`,
+        p => `<img class="tree-thumb tree-thumb-p" src="./CASHPoint PAY 2.0/${p.file||p.id}.png" alt="">`,
+        'cashpoint-pay',
+        flowBasedBranches(cashPointPages, cashPointFlows)
+      );
+    }
+
+    function renderKuanBeamTree() {
+      renderRoleTree(
+        kuanBeamPages,
+        kuanBeamRoles,
+        p => `./KUAN BEAM/${p.file||p.id}.png`,
+        p => `<img class="tree-thumb tree-thumb-l" src="./KUAN BEAM/${p.file||p.id}.png" alt="">`,
+        'kuan-beam',
+        flowBasedBranches(kuanBeamPages, kuanBeamFlows)
+      );
+    }
+
+    function fadeIn(container, html, callback) {
+      container.classList.add('fading');
+      setTimeout(() => {
+        container.innerHTML = html;
+        container.classList.remove('fading');
+        if (callback) callback();
+      }, 120);
+    }
+
+    // ── Tree drag & interactions ──────────────────────────────────
+
+    function setItemRefState(item, isRef) {
+      item.classList.toggle('tree-item-ref', isRef);
+      item.dataset.ref = isRef ? 'true' : '';
+      let badge = item.querySelector('.tree-ref-badge');
+      if (isRef && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'tree-ref-badge';
+        badge.textContent = '↗ 參照';
+        item.querySelector('.tree-item-remove').before(badge);
+      } else if (!isRef && badge) {
+        badge.remove();
+      }
+    }
+
+    function updateBranchCount(body) {
+      const branch = body.closest('.tree-branch');
+      if (!branch) return;
+      const count = branch.querySelector('.tree-branch-count');
+      if (count) count.textContent = body.querySelectorAll('.tree-item').length;
+    }
+
+    function moveCrossBranch(item, srcBody, destBody, sk) {
+      const id  = item.dataset.id;
+      const isRef = item.dataset.ref === 'true';
+      const srcRk = srcBody.dataset.role, srcFk = srcBody.dataset.flow || '';
+      const destRk = destBody.dataset.role, destFk = destBody.dataset.flow || '';
+
+      // Update source: remove page
+      const srcCustom = getCustom(sk, srcRk, srcFk);
+      if (isRef) {
+        srcCustom.refs = srcCustom.refs.filter(r => r !== id);
+      } else {
+        if (!srcCustom.hidden.includes(id)) srcCustom.hidden.push(id);
+      }
+      setCustom(sk, srcRk, srcFk, srcCustom);
+
+      // Determine if native to dest
+      const page = _treeCtx.pagesArr.find(p => p.id === id);
+      const isNativeToDest = page && (
+        destFk === '_other' ? !page.branch : page.branch === destFk
+      );
+
+      // Update dest: restore native or add ref
+      const destCustom = getCustom(sk, destRk, destFk);
+      if (isNativeToDest) {
+        destCustom.hidden = destCustom.hidden.filter(h => h !== id);
+      } else {
+        if (!destCustom.refs.includes(id)) destCustom.refs.push(id);
+      }
+      setCustom(sk, destRk, destFk, destCustom);
+
+      setItemRefState(item, !isNativeToDest);
+      saveBodyOrder(destBody, sk);
+      updateBranchCount(srcBody);
+      updateBranchCount(destBody);
+    }
+
+    function clearDragHighlights() {
+      document.querySelectorAll('.tree-item.drag-over').forEach(i => i.classList.remove('drag-over'));
+      document.querySelectorAll('.tree-body.drag-over-body').forEach(b => b.classList.remove('drag-over-body'));
+    }
+
+    function attachDrag(item, sk) {
+      item.addEventListener('dragstart', e => {
+        _treeDragSrc = item;
+        item.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+      item.addEventListener('dragend', () => {
+        _treeDragSrc = null;
+        document.querySelectorAll('.tree-item').forEach(i => i.classList.remove('dragging', 'drag-over'));
+        document.querySelectorAll('.tree-body').forEach(b => b.classList.remove('drag-over-body'));
+      });
+      item.addEventListener('dragover', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!_treeDragSrc || item === _treeDragSrc) return;
+        e.dataTransfer.dropEffect = 'move';
+        clearDragHighlights();
+        item.classList.add('drag-over');
+      });
+      item.addEventListener('dragleave', () => item.classList.remove('drag-over'));
+      item.addEventListener('drop', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!_treeDragSrc || item === _treeDragSrc) return;
+        item.classList.remove('drag-over');
+        const srcBody = _treeDragSrc.parentNode;
+        const destBody = item.parentNode;
+        if (srcBody === destBody) {
+          // Same branch: reorder only
+          const all = [...srcBody.querySelectorAll('.tree-item')];
+          const si = all.indexOf(_treeDragSrc), di = all.indexOf(item);
+          if (si < di) srcBody.insertBefore(_treeDragSrc, item.nextSibling);
+          else srcBody.insertBefore(_treeDragSrc, item);
+          saveBodyOrder(srcBody, sk);
+        } else {
+          // Cross-branch: insert before target item, then update state
+          destBody.insertBefore(_treeDragSrc, item);
+          moveCrossBranch(_treeDragSrc, srcBody, destBody, sk);
+        }
+      });
+    }
+
+    function attachBodyDrop(body, sk) {
+      body.addEventListener('dragover', e => {
+        if (!_treeDragSrc || _treeDragSrc.parentNode === body) return;
+        e.preventDefault();
+        clearDragHighlights();
+        body.classList.add('drag-over-body');
+      });
+      body.addEventListener('dragleave', e => {
+        if (!body.contains(e.relatedTarget)) body.classList.remove('drag-over-body');
+      });
+      body.addEventListener('drop', e => {
+        if (!_treeDragSrc || _treeDragSrc.parentNode === body) return;
+        e.preventDefault();
+        body.classList.remove('drag-over-body');
+        const srcBody = _treeDragSrc.parentNode;
+        body.appendChild(_treeDragSrc);
+        moveCrossBranch(_treeDragSrc, srcBody, body, sk);
+      });
+    }
+
+    function setupTreeInteractions(sk, pagesArr, mainSrcFn, thumbsFn) {
+      _treeCtx = { sk, pagesArr, mainSrcFn, thumbsFn };
+      document.querySelectorAll('#layout-container .tree-item').forEach(item => attachDrag(item, sk));
+      document.querySelectorAll('#layout-container .tree-body').forEach(body => attachBodyDrop(body, sk));
+    }
+
+    // ── Product switch ────────────────────────────────────────────
+    function switchProduct(product) {
+      document.querySelectorAll('.product-tab').forEach(t => {
+        t.classList.toggle('active', t.dataset.product === product);
+      });
+
+      const isMM         = product === 'mmission';
+      const isNeo        = product === 'spark-neo';
+      const isCP         = product === 'cashpoint-pay';
+      const isKB         = product === 'kuan-beam';
+      const isCashier    = product === 'cashier';
+      const isCashierPay = product === 'cashier-payment';
+      document.querySelector('.view-toggle').style.display        = isMM         ? '' : 'none';
+      document.querySelector('.neo-toggle').style.display         = isNeo        ? '' : 'none';
+      document.querySelector('.cashpoint-toggle').style.display   = isCP         ? '' : 'none';
+      document.querySelector('.kuanbeam-toggle').style.display    = isKB         ? '' : 'none';
+      document.querySelector('.cashier-toggle').style.display     = isCashier    ? '' : 'none';
+      document.querySelector('.cashierpay-toggle').style.display  = isCashierPay ? '' : 'none';
+      document.querySelector('.add-placeholder').style.display    = isMM         ? '' : 'none';
+      document.getElementById('orient-label').textContent =
+        (isMM || isCashier) ? 'Landscape \xb7 Portrait' : isKB ? 'Landscape Only' : 'Portrait Only';
+      const pageCount = isMM ? pages.length : isNeo ? sparkNeoPages.length : isCP ? cashPointPages.length
+                      : isKB ? kuanBeamPages.length : isCashier ? cashierPages.length : cashierPayPages.length;
+      document.getElementById('page-count').textContent = pageCount + ' 頁面';
+
+      if (isMM) {
+        const activeView = document.querySelector('.view-toggle .toggle-btn.active')?.dataset.view || 'role';
+        if (activeView === 'tree') renderMmTree(); else renderView(activeView);
+      } else if (isNeo) {
+        const activeNeoView = document.querySelector('.neo-toggle .toggle-btn.active').dataset.neoview;
+        if (activeNeoView === 'tree') renderNeoTree(); else renderSparkNeo(activeNeoView);
+      } else if (isCP) {
+        const activeCPView = document.querySelector('.cashpoint-toggle .toggle-btn.active').dataset.cpview;
+        if (activeCPView === 'tree') renderCashPointTree(); else renderCashPoint(activeCPView);
+      } else if (isKB) {
+        const activeKBView = document.querySelector('.kuanbeam-toggle .toggle-btn.active').dataset.kbview;
+        if (activeKBView === 'tree') renderKuanBeamTree(); else renderKuanBeam(activeKBView);
+      } else if (isCashier) {
+        const activeCashierView = document.querySelector('.cashier-toggle .toggle-btn.active').dataset.cashierview;
+        if (activeCashierView === 'tree') renderCashierTree(); else renderCashier(activeCashierView);
+      } else {
+        const activeCashierPayView = document.querySelector('.cashierpay-toggle .toggle-btn.active').dataset.cashierpayview;
+        if (activeCashierPayView === 'tree') renderCashierPayTree(); else renderCashierPay(activeCashierPayView);
+      }
+    }
+
+    // ── Init ──────────────────────────────────────────────────────
+    switchProduct('mmission');
+
+    document.querySelectorAll('.product-tab').forEach(tab => {
+      tab.addEventListener('click', () => switchProduct(tab.dataset.product));
+    });
+
+    document.querySelectorAll('.view-toggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.view === 'tree') renderMmTree(); else renderView(btn.dataset.view);
+      });
+    });
+
+    document.querySelectorAll('.neo-toggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.neo-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.neoview === 'tree') renderNeoTree(); else renderSparkNeo(btn.dataset.neoview);
+      });
+    });
+
+    document.querySelectorAll('.cashpoint-toggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cashpoint-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.cpview === 'tree') renderCashPointTree(); else renderCashPoint(btn.dataset.cpview);
+      });
+    });
+
+    document.querySelectorAll('.kuanbeam-toggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.kuanbeam-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.kbview === 'tree') renderKuanBeamTree(); else renderKuanBeam(btn.dataset.kbview);
+      });
+    });
+
+    document.querySelectorAll('.cashier-toggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cashier-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.cashierview === 'tree') renderCashierTree(); else renderCashier(btn.dataset.cashierview);
+      });
+    });
+
+    document.querySelectorAll('.cashierpay-toggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cashierpay-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.cashierpayview === 'tree') renderCashierPayTree(); else renderCashierPay(btn.dataset.cashierpayview);
+      });
+    });
+
+    // ── Lightbox + tree interactions (combined handler) ───────────
+    const lightbox    = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+
+    document.getElementById('layout-container').addEventListener('click', e => {
+      if (e.target.closest('.drag-handle')) return;
+
+      // ── Remove button ────────────────────────────────────────────
+      const removeBtn = e.target.closest('.tree-item-remove');
+      if (removeBtn && _treeCtx) {
+        e.stopPropagation();
+        const item = removeBtn.closest('.tree-item');
+        const body = item.closest('.tree-body');
+        const { sk } = _treeCtx;
+        const rk = body.dataset.role, fk = body.dataset.flow || '';
+        const custom = getCustom(sk, rk, fk);
+        if (item.dataset.ref === 'true') {
+          custom.refs = custom.refs.filter(id => id !== item.dataset.id);
+        } else {
+          if (!custom.hidden.includes(item.dataset.id)) custom.hidden.push(item.dataset.id);
+        }
+        setCustom(sk, rk, fk, custom);
+        item.remove();
+        saveBodyOrder(body, sk);
+        return;
+      }
+
+      // ── Picker item ──────────────────────────────────────────────
+      const pickerItem = e.target.closest('.tree-picker-item');
+      if (pickerItem && _treeCtx) {
+        e.stopPropagation();
+        const { sk, pagesArr, mainSrcFn, thumbsFn } = _treeCtx;
+        const picker = pickerItem.closest('.tree-picker');
+        const rk = picker.dataset.role, fk = picker.dataset.flow || '';
+        const groupBody = picker.closest('.tree-group-body');
+        const selector = fk ? `.tree-body[data-role="${rk}"][data-flow="${fk}"]`
+                             : `.tree-body[data-role="${rk}"]:not([data-flow])`;
+        const body = groupBody.querySelector(selector);
+        const page = pagesArr.find(p => p.id === pickerItem.dataset.id);
+        if (!page || !body) return;
+        const custom = getCustom(sk, rk, fk);
+        if (!custom.refs.includes(page.id)) custom.refs.push(page.id);
+        setCustom(sk, rk, fk, custom);
+        const newItem = document.createElement('div');
+        newItem.outerHTML; // force parse
+        const tmp = document.createElement('div');
+        tmp.innerHTML = treeItemHTML(page, mainSrcFn, thumbsFn, true);
+        const el = tmp.firstElementChild;
+        body.appendChild(el);
+        attachDrag(el, sk);
+        saveBodyOrder(body, sk);
+        picker.remove();
+        return;
+      }
+
+      // ── Add button ───────────────────────────────────────────────
+      const addBtn = e.target.closest('.tree-add-btn');
+      if (addBtn && _treeCtx) {
+        e.stopPropagation();
+        document.querySelectorAll('.tree-picker').forEach(p => p.remove());
+        const { sk, pagesArr, mainSrcFn } = _treeCtx;
+        const rk = addBtn.dataset.role, fk = addBtn.dataset.flow || '';
+        const groupBody = addBtn.closest('.tree-group-body');
+        const selector = fk ? `.tree-body[data-role="${rk}"][data-flow="${fk}"]`
+                             : `.tree-body[data-role="${rk}"]:not([data-flow])`;
+        const body = groupBody.querySelector(selector);
+        const shownIds = new Set([...body.querySelectorAll('.tree-item')].map(i => i.dataset.id));
+        const available = pagesArr.filter(p => !shownIds.has(p.id));
+        const picker = document.createElement('div');
+        picker.className = 'tree-picker';
+        picker.dataset.role = rk;
+        picker.dataset.flow = fk;
+        picker.innerHTML = `
+          <input class="tree-picker-search" type="text" placeholder="搜尋頁面…" autocomplete="off">
+          <div class="tree-picker-list">${
+            available.length ? available.map(p => `
+              <div class="tree-picker-item" data-id="${p.id}">
+                <img class="tree-picker-thumb" src="${mainSrcFn(p)}" alt="">
+                <div class="tree-picker-info">
+                  <span class="tree-picker-title">${p.title}</span>
+                  <span class="tree-picker-slug">${p.file || p.id}</span>
+                </div>
+              </div>`).join('')
+            : '<div class="tree-picker-empty">沒有可新增的頁面</div>'
+          }</div>`;
+        addBtn.insertAdjacentElement('afterend', picker);
+        picker.querySelector('.tree-picker-search').focus();
+        picker.querySelector('.tree-picker-search').addEventListener('input', ev => {
+          const q = ev.target.value.toLowerCase();
+          picker.querySelectorAll('.tree-picker-item').forEach(item => {
+            const match = item.querySelector('.tree-picker-title').textContent.toLowerCase().includes(q)
+                       || item.querySelector('.tree-picker-slug').textContent.toLowerCase().includes(q);
+            item.style.display = match ? '' : 'none';
+          });
+        });
+        return;
+      }
+
+      // ── Close picker ─────────────────────────────────────────────
+      if (!e.target.closest('.tree-picker')) {
+        document.querySelectorAll('.tree-picker').forEach(p => p.remove());
+      }
+
+      // ── Lightbox ─────────────────────────────────────────────────
+      const treeItem = e.target.closest('.tree-item');
+      if (treeItem) {
+        lightboxImg.src = treeItem.dataset.src;
+        lightboxImg.alt = treeItem.dataset.alt || '';
+        lightbox.classList.add('open');
+        return;
+      }
+      const img = e.target.closest('img');
+      if (img) {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
       }
     });
-  }, { threshold: 0.5 });
 
-  document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
-</script>
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+
 </body>
 </html>
-
-
-
