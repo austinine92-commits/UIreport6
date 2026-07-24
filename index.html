@@ -690,6 +690,7 @@
 
     <div class="product-tabs">
       <button class="product-tab active" data-product="mmission">mMission</button>
+      <button class="product-tab" data-product="beam-nano">BEAM Nano</button>
       <button class="product-tab" data-product="spark-neo">SPARK NEO</button>
       <button class="product-tab" data-product="cashpoint-pay">CASHPoint PAY 2.0</button>
       <button class="product-tab" data-product="kuan-beam">KUAN/BEAM</button>
@@ -701,6 +702,12 @@
       <button class="toggle-btn active" data-view="role">權限分類</button>
       <button class="toggle-btn" data-view="type">頁面類型</button>
       <button class="toggle-btn" data-view="tree">樹狀圖</button>
+    </div>
+
+    <div class="beamnano-toggle" style="display:none">
+      <button class="toggle-btn active" data-bnview="flow">功能流程</button>
+      <button class="toggle-btn" data-bnview="role">權限分類</button>
+      <button class="toggle-btn" data-bnview="tree">樹狀圖</button>
     </div>
 
     <div class="neo-toggle" style="display:none">
@@ -794,6 +801,80 @@
         getGroup: p => p.role,
       },
     };
+
+    // ════════════════════════════════════════════════════════════
+    // BEAM Nano 頁面資料（Portrait Only，deposit/banknote-only kiosk）
+    // flow: 'auth'|'screensaver'|'system'|'menu'|'deposit'|'transaction_history'|'cit'|'admin'
+    // role: 'depositor' | 'cit' | 'admin' | 'system'
+    // 圖片尚未補上，資料夾：./BEAM Nano/{id}.png
+    // ════════════════════════════════════════════════════════════
+    const beamNanoPages = [
+      // Auth
+      { id: 'log_in',        title: 'Log In',        flow: 'auth', role: 'depositor' },
+      { id: 'log_in_select', title: 'Log In Select', flow: 'auth', role: 'depositor' },
+      { id: 'log_in_pin',    title: 'Log In (PIN)',   flow: 'auth', role: 'depositor' },
+
+      // Screensaver / System
+      { id: 'screensaver',    title: 'Screensaver',    flow: 'screensaver', role: 'system' },
+      { id: 'dialog_loading', title: 'Dialog Loading', flow: 'system',      role: 'system' },
+
+      // Menu
+      { id: 'menu_depositor', title: 'Menu Depositor', flow: 'menu', role: 'depositor' },
+      { id: 'menu_cit',       title: 'Menu CIT',       flow: 'menu', role: 'cit'       },
+      { id: 'menu_admin',     title: 'Menu Admin',     flow: 'menu', role: 'admin'     },
+
+      // Deposit Cash
+      { id: 'deposit_cash',       title: 'Deposit Cash',       flow: 'deposit', role: 'depositor' },
+      { id: 'validating',         title: 'Validating',         flow: 'deposit', role: 'depositor' },
+      { id: 'validating_summary', title: 'Validating Summary', flow: 'deposit', role: 'depositor' },
+      { id: 'completed',          title: 'Completed',          flow: 'deposit', role: 'depositor' },
+      { id: 'receipt_printing',   title: 'Receipt Printing',   flow: 'deposit', role: 'depositor' },
+      { id: 'cancel_deposit',     title: 'Cancel Deposit',     flow: 'deposit', role: 'depositor' },
+
+      // Transaction History
+      { id: 'transaction_history', title: 'Transaction History', flow: 'transaction_history', role: 'depositor' },
+      { id: 'transaction_id',      title: 'Transaction ID',      flow: 'transaction_history', role: 'depositor' },
+
+      // CIT
+      { id: 'cit_enter_otp',          title: 'CIT Enter OTP',          flow: 'cit', role: 'cit' },
+      { id: 'cit_scan_barcode',       title: 'CIT Scan Barcode',       flow: 'cit', role: 'cit' },
+      { id: 'cit_enter_barcode',      title: 'CIT Enter Barcode',      flow: 'cit', role: 'cit' },
+      { id: 'cit_confirm_barcode',    title: 'CIT Confirm Barcode',    flow: 'cit', role: 'cit' },
+      { id: 'cit_insert_cover',       title: 'CIT Insert Cover',       flow: 'cit', role: 'cit' },
+      { id: 'cit_open_security_door', title: 'CIT Open Security Door', flow: 'cit', role: 'cit' },
+      { id: 'cit_unlocked',           title: 'CIT Unlocked',           flow: 'cit', role: 'cit' },
+      { id: 'cit_summary',            title: 'CIT Summary',            flow: 'cit', role: 'cit' },
+
+      // Admin
+      { id: 'admin_self_test',        title: 'Admin Self Test',          flow: 'admin', role: 'admin' },
+      { id: 'admin_depositing_test',  title: 'Admin Depositing Test',    flow: 'admin', role: 'admin' },
+      { id: 'admin_settings',         title: 'Admin Settings',           flow: 'admin', role: 'admin' },
+      { id: 'admin_printer_setting',  title: 'Admin Printer Setting',    flow: 'admin', role: 'admin' },
+      { id: 'admin_language',         title: 'Admin Language',           flow: 'admin', role: 'admin' },
+      { id: 'admin_device_setting',   title: 'Admin Device Setting',     flow: 'admin', role: 'admin' },
+      { id: 'admin_end_of_day_time',  title: 'Admin End of Day Time',    flow: 'admin', role: 'admin' },
+      { id: 'admin_maintenance',      title: 'Admin Maintenance',        flow: 'admin', role: 'admin' },
+      { id: 'admin_reports_receipts', title: 'Admin Reports & Receipts', flow: 'admin', role: 'admin' },
+      { id: 'admin_end_of_day_check', title: 'Admin End of Day Check',   flow: 'admin', role: 'admin' },
+    ];
+
+    const beamNanoRoles = [
+      { key: 'depositor', label: 'Depositor' },
+      { key: 'cit',       label: 'CIT'       },
+      { key: 'admin',     label: 'Admin'     },
+      { key: 'system',    label: 'System'    },
+    ];
+
+    const beamNanoFlows = [
+      { key: 'auth',                label: 'Auth'                },
+      { key: 'screensaver',         label: 'Screensaver'         },
+      { key: 'system',              label: 'System'              },
+      { key: 'menu',                label: 'Menu'                },
+      { key: 'deposit',             label: 'Deposit Cash'        },
+      { key: 'transaction_history', label: 'Transaction History' },
+      { key: 'cit',                 label: 'CIT'                 },
+      { key: 'admin',               label: 'Admin'               },
+    ];
 
     // ════════════════════════════════════════════════════════════
     // SPARK NEO 頁面資料（Portrait Only, 480×800）
@@ -1225,6 +1306,44 @@
         grouped.forEach(p => { html += sectionHTML(p, num++); });
       });
       fadeIn(container, html);
+    }
+
+    // ── BEAM Nano render (Landscape, 1920×1080) ────────────────────
+    function beamNanoItemHTML(p) {
+      const filename = p.file || p.id;
+      return `
+        <div class="kb-item">
+          <img src="./BEAM Nano/${filename}.png" alt="${p.title}" loading="lazy">
+          <span class="neo-title">${p.title}</span>
+          <span class="neo-slug">${p.file || p.id}</span>
+        </div>`;
+    }
+
+    function renderBeamNano(viewKey) {
+      const container = document.getElementById('layout-container');
+      const groups = viewKey === 'role' ? beamNanoRoles : beamNanoFlows;
+      const getKey  = viewKey === 'role' ? p => p.role  : p => p.flow;
+      let html = '';
+      groups.forEach(group => {
+        const grouped = beamNanoPages.filter(p => getKey(p) === group.key);
+        if (!grouped.length) return;
+        html += groupHeaderHTML(group.label, grouped.length);
+        html += '<div class="kb-gallery">';
+        grouped.forEach(p => { html += beamNanoItemHTML(p); });
+        html += '</div>';
+      });
+      fadeIn(container, html);
+    }
+
+    function renderBeamNanoTree() {
+      renderRoleTree(
+        beamNanoPages,
+        beamNanoRoles,
+        p => `./BEAM Nano/${p.file||p.id}.png`,
+        p => `<img class="tree-thumb tree-thumb-l" src="./BEAM Nano/${p.file||p.id}.png" alt="">`,
+        'beam-nano',
+        flowBasedBranches(beamNanoPages, beamNanoFlows)
+      );
     }
 
     // ── SPARK NEO render ──────────────────────────────────────────
@@ -1784,12 +1903,14 @@
       });
 
       const isMM         = product === 'mmission';
+      const isBeamNano   = product === 'beam-nano';
       const isNeo        = product === 'spark-neo';
       const isCP         = product === 'cashpoint-pay';
       const isKB         = product === 'kuan-beam';
       const isCashier    = product === 'cashier';
       const isCashierPay = product === 'cashier-payment';
       document.querySelector('.view-toggle').style.display        = isMM         ? '' : 'none';
+      document.querySelector('.beamnano-toggle').style.display    = isBeamNano   ? '' : 'none';
       document.querySelector('.neo-toggle').style.display         = isNeo        ? '' : 'none';
       document.querySelector('.cashpoint-toggle').style.display   = isCP         ? '' : 'none';
       document.querySelector('.kuanbeam-toggle').style.display    = isKB         ? '' : 'none';
@@ -1797,14 +1918,17 @@
       document.querySelector('.cashierpay-toggle').style.display  = isCashierPay ? '' : 'none';
       document.querySelector('.add-placeholder').style.display    = isMM         ? '' : 'none';
       document.getElementById('orient-label').textContent =
-        (isMM || isCashier) ? 'Landscape \xb7 Portrait' : isKB ? 'Landscape Only' : 'Portrait Only';
-      const pageCount = isMM ? pages.length : isNeo ? sparkNeoPages.length : isCP ? cashPointPages.length
+        (isMM || isCashier) ? 'Landscape \xb7 Portrait' : (isKB || isBeamNano) ? 'Landscape Only' : 'Portrait Only';
+      const pageCount = isMM ? pages.length : isBeamNano ? beamNanoPages.length : isNeo ? sparkNeoPages.length : isCP ? cashPointPages.length
                       : isKB ? kuanBeamPages.length : isCashier ? cashierPages.length : cashierPayPages.length;
       document.getElementById('page-count').textContent = pageCount + ' 頁面';
 
       if (isMM) {
         const activeView = document.querySelector('.view-toggle .toggle-btn.active')?.dataset.view || 'role';
         if (activeView === 'tree') renderMmTree(); else renderView(activeView);
+      } else if (isBeamNano) {
+        const activeBNView = document.querySelector('.beamnano-toggle .toggle-btn.active').dataset.bnview;
+        if (activeBNView === 'tree') renderBeamNanoTree(); else renderBeamNano(activeBNView);
       } else if (isNeo) {
         const activeNeoView = document.querySelector('.neo-toggle .toggle-btn.active').dataset.neoview;
         if (activeNeoView === 'tree') renderNeoTree(); else renderSparkNeo(activeNeoView);
@@ -1835,6 +1959,14 @@
         document.querySelectorAll('.view-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         if (btn.dataset.view === 'tree') renderMmTree(); else renderView(btn.dataset.view);
+      });
+    });
+
+    document.querySelectorAll('.beamnano-toggle .toggle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.beamnano-toggle .toggle-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (btn.dataset.bnview === 'tree') renderBeamNanoTree(); else renderBeamNano(btn.dataset.bnview);
       });
     });
 
